@@ -1,4 +1,7 @@
+import asyncio
 import sys
+from collections.abc import Callable
+from contextlib import closing
 from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
@@ -6,8 +9,10 @@ from pathlib import Path
 import httpx
 import pytest
 from samo_site import DAY, Site, Tour
+from telegram_bot import TOKEN, Bot
 
-from tour_parser import cli
+from tour_parser import cli, telegram
+from tour_parser.store import Store
 
 
 @pytest.fixture
@@ -174,3 +179,139 @@ def test_a_search_with_reversed_days_is_refused(run) -> None:
 def test_a_file_that_is_not_an_index_is_named(run, tmp_path: Path) -> None:
     (tmp_path / "tours.db").write_text("something else entirely")
     assert "tours.db: file is not a database" in str(run("search", "ALA", "AE"))
+
+
+ONE_DAY = ("ALA", "AE", "--from", DAY.isoformat(), "--days", "1")
+
+
+def test_a_watch_is_added_run_and_removed_in_the_terminal(
+    run,
+    sites: dict[str, Site],
+    connect: Callable[[], httpx.AsyncClient],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(cli, "new_http", connect)
+    sites["kompas"].tours = [Tour(price=600_000)]
+    assert run("watch", "add", *ONE_DAY, "--max-price", "700000", "--meal", "bb") == 0
+    output = printed(capsys)
+    assert "1. Алматы → ОАЭ" in output and "вариант до 700 000" in output
+    assert "Свежих цен нет, их прочитает tour-parser watch run." in output
+    assert run("watch", "add", *ONE_DAY, "--max-price", "700000", "--meal", "BB") == 0
+    assert "уже следит" in printed(capsys)
+
+    assert run("watch", "run") == 0
+    output = printed(capsys)
+    assert "KOMPAS        вариантов: 1" in output
+    assert "Sun Bay Hotel 4*, " in output and "завтрак: 600 000 у KOMPAS, новый вариант" in output
+    assert "\n   https://online.kz.kompastour.com/search_tour?" in output
+    sites["kompas"].requests.clear()
+    assert run("watch", "run") == 0
+    output = printed(capsys)
+    assert "читать снова рано" in output and "Новостей нет." in output
+    assert sites["kompas"].requests == []
+
+    assert run("watch", "list") == 0
+    output = printed(capsys)
+    assert "завтрак или лучше. Сообщу" in output
+    assert "Сейчас от 600 000 у KOMPAS, Sun Bay Hotel." in output and "новый вариант" in output
+    assert "номером 7 нет" in str(run("watch", "remove", "7"))
+    assert run("watch", "remove", "1") == 0
+    run("watch")
+    assert "ни за чем не следит" in printed(capsys)
+
+
+def test_sync_tells_the_news_of_the_watches_and_sends_them(
+    run,
+    sites: dict[str, Site],
+    connect: Callable[[], httpx.AsyncClient],
+    bot: Bot,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(cli, "new_http", connect)
+    sites["kompas"].tours = [Tour(price=600_000)]
+    run("sync", *ONE_DAY)
+    run("watch", "add", *ONE_DAY)
+    with closing(Store(tmp_path / "tours.db")) as store:
+        asyncio.run(telegram.connect(store, connect(), TOKEN, ""))
+    capsys.readouterr()
+    sites["kompas"].tours = [Tour(price=500_000)]
+    assert run("sync", *ONE_DAY) == 0
+    assert "дешевле на 100 000 (17%)" in printed(capsys)
+    assert "дешевле на 100 000 (17%)" in bot.texts[-1].replace("\N{NO-BREAK SPACE}", " ")
+    bot.status = 500
+    sites["kompas"].tours = [Tour(price=400_000)]
+    assert run("sync", *ONE_DAY) == 1
+    assert "в Telegram не ушло. Telegram ответил: Too Many" in capsys.readouterr().err
+
+
+def test_a_quiet_run_prints_only_news_and_problems(
+    run,
+    sites: dict[str, Site],
+    connect: Callable[[], httpx.AsyncClient],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(cli, "new_http", connect)
+    sites["kompas"].tours = [Tour(price=600_000)]
+    sites["selfie"].status = 500
+    run("watch", "add", *ONE_DAY)
+    capsys.readouterr()
+    assert run("watch", "run", "--quiet") == 0
+    output = printed(capsys)
+    lines = output.strip().splitlines()
+    assert lines[0].endswith("на двоих: Selfie Travel HTTP 500")
+    assert "вариантов:" not in output and "новый вариант" in lines[-2]
+    assert run("watch", "run", "--quiet") == 0
+    assert printed(capsys) == ""
+
+
+def test_telegram_is_connected_in_the_terminal_without_showing_the_token(
+    run,
+    connect: Callable[[], httpx.AsyncClient],
+    bot: Bot,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(cli, "new_http", connect)
+    monkeypatch.setattr("builtins.input", lambda prompt: "")
+    monkeypatch.setattr(cli.getpass, "getpass", lambda prompt: "123:wrong")
+    assert "не похоже на токен" in str(run("watch", "telegram"))
+    monkeypatch.setattr(cli.getpass, "getpass", lambda prompt: TOKEN)
+    assert run("watch", "telegram") == 0
+    output = capsys.readouterr().out
+    assert "бот 123456789, чат 4242" in output and TOKEN not in output
+    assert bot.texts == [telegram.GREETING]
+    assert run("watch", "telegram", "--off") == 0
+    with closing(Store(tmp_path / "tours.db")) as store:
+        assert telegram.stored(store) is None
+
+
+def test_one_hotel_can_be_watched_by_its_name(
+    run,
+    sites: dict[str, Site],
+    connect: Callable[[], httpx.AsyncClient],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(cli, "new_http", connect)
+    sites["kompas"].tours = [
+        Tour(hotel_id="1", cell="Sun Bay Hotel 4* (Beach)"),
+        Tour(hotel_id="2", cell="Sun Palace 5* (Beach)", price=900_000),
+    ]
+    run("sync", *ONE_DAY)
+    assert "разные отели: Sun Bay Hotel, Sun Palace" in str(
+        run("watch", "add", *ONE_DAY, "--hotel", "sun")
+    )
+    assert "нет отеля «Moon»" in str(run("watch", "add", *ONE_DAY, "--hotel", "Moon"))
+    capsys.readouterr()
+    assert run("watch", "add", *ONE_DAY, "--hotel", "palace SUN") == 0
+    output = printed(capsys)
+    assert "1. Sun Palace: Алматы → ОАЭ" in output and "Сейчас от 900 000 у KOMPAS" in output
+    with closing(Store(tmp_path / "tours.db")) as store:
+        [watch] = store.watches()
+    assert watch.hotel_key == "sun-palace"
