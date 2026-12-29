@@ -1,0 +1,712 @@
+country,hotel,operator,name,area
+AE,1,funsun,25hours Dubai One Central,Городские отели Дубая (Шейх Заед Роуд)
+AE,1,kompas,25hours Dubai One Central,World Trade Centre
+AE,2,kompas,Al Bandar Rotana,Deira
+AE,3,funsun,Al Bustan Hotel,Городские отели Шарджи
+AE,3,kompas,Al Bustan Hotel Sharjah,Sharjah
+AE,3,selfie,Al Bustan Hotel,Sharjah City
+AE,4,kompas,Al Bustan Tower Hotel Suites,Sharjah
+AE,5,kompas,Al Habtoor Polo Resort,Dubailand
+AE,6,funsun,Al Hamra Residence,Пляжные отели Рас-эль-Хаймы
+AE,6,kompas,Al Hamra Residence Hotel,Ras Al Khaimah
+AE,7,funsun,Al Hamra Village,Пляжные отели Рас-эль-Хаймы
+AE,7,kompas,Al Hamra Village Hotel,Ras Al Khaimah
+AE,8,funsun,Al Khalidiah Resort,Пляжные отели Шарджи
+AE,8,kompas,Al Khalidiah Resort,Sharjah
+AE,8,selfie,Al Khalidiah Resort,Sharjah City
+AE,9,funsun,Anantara Downtown Dubai,Городские отели Дубая (Даунтаун)
+AE,9,kompas,Anantara Downtown Dubai Hotel,Downtown
+AE,10,kompas,Armada Avenue Hotel (ex. Armada Bluebay),Jumeirah Lake Towers
+AE,11,funsun,Avani Ibn Battuta Dubai,Городские отели Дубая (Шейх Заед Роуд)
+AE,11,kompas,Avani Ibn Battuta Dubai,Jebel Ali
+AE,11,selfie,Avani Ibn Battuta,Dubai - Sheikh Zayed Road
+AE,12,funsun,Revier Hotel,Городские отели Дубая
+AE,12,kompas,"Barcelo Business Bay, Dubai (ex.Revier Business Bay Dubai)",Business Bay
+AE,13,funsun,C Central Resort,Пальма Джумейра
+AE,13,kompas,C Central Resort The Palm,Palm Jumeirah
+AE,14,kompas,City Avenue Al Riqqa Hotel,Deira
+AE,15,funsun,City Seasons Al Hamra,Абу-Даби городские отели
+AE,15,kompas,City Seasons Al Hamra Hotel,Abu Dhabi
+AE,16,kompas,City Seasons Suites Dubai,Deira
+AE,17,kompas,City Seasons Towers,Bur Dubai
+AE,18,funsun,City Tower Hotel,Фуджейра
+AE,18,selfie,City Tower Fujairah,Fujairah
+AE,19,funsun,Copthorne Downtown Abu Dhabi,Абу-Даби городские отели
+AE,19,kompas,Copthorne Downtown Abu Dhabi (ex.Millennium Central Downtown),Abu Dhabi
+AE,20,funsun,Copthorne Hotel Dubai,Дейра
+AE,20,selfie,Copthorne Hotel Dubai,Dubai - Deira
+AE,21,funsun,Copthorne Hotel Sharjah,Городские отели Шарджи
+AE,21,kompas,Copthorne Hotel Sharjah,Sharjah
+AE,21,selfie,Copthorne Sharjah,Sharjah City
+AE,22,funsun,Crowne Plaza Dubai Deira,Дейра
+AE,22,kompas,Crowne Plaza Dubai Deira,Deira
+AE,22,selfie,Crowne Plaza Deira,Dubai - Deira
+AE,23,funsun,Crowne Plaza Dubai Jumeirah,Бар-Дубай
+AE,23,kompas,Crowne Plaza Jumeirah Dubai,Bur Dubai
+AE,24,funsun,Crowne Plaza Dubai Marina,Дубай Марина
+AE,24,kompas,Crowne Plaza Dubai Marina,Dubai Marina
+AE,25,funsun,Crystal Plaza Al Majaz Hotel,Городские отели Шарджи
+AE,26,kompas,DoubleTree by Hilton Abu Dhabi Yas Island Residences,Yas Island
+AE,27,funsun,DoubleTree by Hilton Dubai Port Saeed,Дейра
+AE,27,kompas,Doubletree by Hilton Dubai Port Saeed (ex.City Seasons Hotel),Deira
+AE,27,selfie,DoubleTree by Hilton Dubai Port Saeed,Dubai - Deira
+AE,28,funsun,DoubleTree by Hilton Fujairah City,Городские отели Фуджейры
+AE,28,kompas,DoubleTree By Hilton Fujairah City,Fujairah
+AE,29,kompas,Fairmont Dubai,World Trade Centre
+AE,30,funsun,Fairmont The Palm Dubai,Пальма Джумейра
+AE,30,kompas,Fairmont The Palm,Palm Jumeirah
+AE,31,funsun,Fairway Yas World Resort,Остров Яс
+AE,31,kompas,"Fairway, Yas World Resort, Vignette Collection by IHG (ex.Crowne Plaza Yas Island)",Yas Island
+AE,32,funsun,Flamingo Beach Resort Umm Al Quwain,Умм-аль-Кувейн
+AE,32,kompas,Flamingo Beach Resort (ex.Flamingo by Bin Majid),Umm Al Quwain
+AE,32,selfie,Flamingo Beach Resort,Umm Al Quwain
+AE,33,kompas,Golden Sands 3 Hotel Apartments APARTMENT,Bur Dubai
+AE,34,kompas,Golden Sands 5 Hotel Apartments APARTMENT,Bur Dubai
+AE,35,funsun,Grand Cosmopolitan Hotel,Аль Барша
+AE,36,funsun,Grand Hyatt Dubai,Бар-Дубай
+AE,36,kompas,Grand Hyatt Dubai Resort and Waterpark (ex.Grand Hyatt Dubai),Bur Dubai
+AE,37,kompas,Grand Hyatt Dubai Residences,Bur Dubai
+AE,38,funsun,Hampton by Hilton Dubai Airport,Дейра
+AE,38,kompas,Hampton by Hilton Dubai Airport,Deira
+AE,39,funsun,Hawthorn Suites by Wyndham Abu Dhabi,Абу-Даби городские отели
+AE,40,funsun,Hilton Abu Dhabi Yas Island,Остров Яс
+AE,40,kompas,Hilton Abu Dhabi Yas Island,Yas Island
+AE,41,funsun,Hilton Dubai Palm Jumeirah,Пальма Джумейра
+AE,41,kompas,Hilton Dubai Palm Jumeirah,Palm Jumeirah
+AE,42,kompas,Hilton Garden Inn Dubai Jumeirah (ex. Hilton Garden Inn Al Mina),Bur Dubai
+AE,43,funsun,Holiday Inn Abu Dhabi,Абу-Даби
+AE,44,funsun,Holiday Inn Dubai Al Maktoum,Дубай Джебель-Али
+AE,44,kompas,Holiday Inn Dubai Al Maktoum Airport,Al Maktoum Int. Airport
+AE,44,selfie,Holiday Inn Al Maktoum Airport,Dubai - Parks
+AE,45,funsun,Hyatt Place Dubai Jumeirah,Городские отели Дубая
+AE,46,funsun,Hyatt Regency Creek Heights Residences,Городские отели Дубая
+AE,46,kompas,Hyatt Regency Creek Heights Residences,Bur Dubai
+AE,47,funsun,Hyatt Regency Dubai,Дейра
+AE,47,selfie,Hyatt Regency Dubai,Dubai - Deira
+AE,48,kompas,Hyatt Regency Dubai Creek Heights,Bur Dubai
+AE,49,kompas,Intercontinental Dubai Marina,Dubai Marina
+AE,50,funsun,JA Palm Tree Court & Spa,Дубай Джебель-Али
+AE,51,kompas,Jannah Hotel Apartments and Villas Ras Al Khaimah,Ras Al Khaimah
+AE,52,funsun,La Suite Dubai Hotel & Apartments,Городские отели Дубая (Шейх Заед Роуд)
+AE,52,kompas,La Suite Dubai Hotel & Apartments (Ex. Fraser Suites),Sheikh Zayed Road
+AE,52,selfie,La Suite Dubai Hotel & Apartments,Dubai - Sheikh Zayed Road
+AE,53,funsun,Lapita Dubai Parks & Resorts - Autograph Collection,Джебель-Али (курортная зона Дубая)
+AE,53,kompas,"Lapita, Dubai Parks and Resorts (With Parks)",Jebel Ali
+AE,54,funsun,Le Meridien Abu Dhabi,Пляжные Отели Абу-Даби
+AE,55,funsun,Le Meridien Mina Seyahi Beach Resort & Marina,Джумейра
+AE,55,kompas,Le Meridien Mina Seyahi Resort and Waterpark,Jumeirah
+AE,56,funsun,Le Royal Meridien Abu Dhabi,Абу-Даби городские отели
+AE,56,kompas,Le Royal Meridien Abu Dhabi,Abu Dhabi
+AE,57,funsun,Le Royal Meridien Beach Resort & Spa,Джумейра
+AE,57,kompas,Le Royal Meridien Beach Resort & Spa,Jumeirah
+AE,58,funsun,Lemon Tree Hotel,Джумейра
+AE,58,kompas,The District Hotel (ex. Lemon Tree Hotel Dubai),Jumeirah
+AE,59,funsun,Lou Lou A Beach Resort Sharjah,Пляжные отели Шарджи
+AE,59,kompas,Lou' Lou' A Beach Resort,Sharjah
+AE,59,selfie,Lou Lou A Beach,Sharjah Beach
+AE,60,funsun,Marbella Resort,Городские отели Шарджи
+AE,60,kompas,Marbella Resort Sharjah,Sharjah
+AE,60,selfie,Marbella Resort Sharjah,Sharjah City
+AE,61,funsun,Marriott Hotel Al Jaddaf,Бар-Дубай
+AE,62,funsun,Marriott Resort Palm Jumeirah,Пальма Джумейра
+AE,62,kompas,Marriott Resort Palm Jumeirah Dubai,Palm Jumeirah
+AE,63,funsun,MD Hotel by Gewan,Аль Барша
+AE,63,kompas,Md Hotel (ex. Cassells Al Barsha Hotel),Al Barsha
+AE,63,selfie,Md Hotel,Dubai - Al Barsha
+AE,64,funsun,Millennium Central Downtown,Городские отели Дубая (Даунтаун)
+AE,64,kompas,Millennium Central Downtown Dubai,Downtown
+AE,65,funsun,Millennium Lakeview (ex. Copthorne),Джебель-Али (курортная зона Дубая)
+AE,65,selfie,Millennium Lakeview,Dubai - Parks
+AE,66,funsun,Mirage Bab Al Bahr Beach Hotel,Пляжные отели Фуджейры
+AE,67,funsun,Mirage Bab Al Bahr Beach Resort,Пляжные отели Фуджейры
+AE,68,kompas,Novotel Deira Creekside Dubai Hotel (ex. Novotel Deira City Centre),Deira
+AE,69,kompas,Novotel Suites Mall Avenue Dubai Hotel (ex. Novotel Suite MOE),Al Barsha
+AE,70,kompas,Number One Tower Suites APARTMENT,Sheikh Zayed Road
+AE,71,funsun,Oaks Ibn Battuta Gate Dubai,Городские отели Дубая (Шейх Заед Роуд)
+AE,71,kompas,Oaks Ibn Battuta Gate Dubai,Jebel Ali
+AE,72,funsun,Palace Downtown,Городские отели Дубая (Даунтаун)
+AE,72,kompas,Palace Downtown Dubai,Downtown
+AE,73,kompas,Pullman Dubai Deira Creek City Centre Hotel,Deira
+AE,74,funsun,Qasr Al Sarab Desert Resort By Anantara,Абу-Даби отели в пустыне
+AE,75,funsun,Radisson Beach Resort Palm Jumeirah,Пальма Джумейра
+AE,75,kompas,Radisson Beach Resort Palm Jumeirah,Palm Jumeirah
+AE,76,funsun,Raffles The Palm Dubai,Пальма Джумейра
+AE,76,kompas,Raffles The Palm,Palm Jumeirah
+AE,77,funsun,Ramada Hotel & Suites By Wyndham JBR,Джумейра
+AE,77,kompas,Ramada Hotel & Suites By Wyndham Jbr (ex. Hawthorn Suites),Jumeirah
+AE,78,funsun,Roda Al Murooj Dubai Downtown (ex. Al Murooj Rotana & Suites),Городские отели Дубая (Даунтаун)
+AE,79,kompas,Roda Al Murooj Residence,Downtown
+AE,80,funsun,Sharjah Premiere Hotel,Городские отели Шарджи
+AE,80,kompas,Sharjah Premiere Hotel & Resort,Sharjah
+AE,80,selfie,Sharjah Premiere,Sharjah City
+AE,81,funsun,Sheraton The Walk Dubai,Джумейра
+AE,81,kompas,Sheraton The Walk (ex. Delta Hotels by Marriott Jumeirah Beach),Jumeirah
+AE,82,funsun,Signature Hotel Al Barsha,Аль Барша
+AE,82,kompas,Signature Hotel Al Barsha,Al Barsha
+AE,82,selfie,Signature Al Barsha,Dubai - Al Barsha
+AE,83,funsun,Sofitel Dubai The Palm Resort & Spa,Пальма Джумейра
+AE,83,kompas,Sofitel The Palm,Palm Jumeirah
+AE,84,funsun,Stella Di Mare Dubai Marina Hotel,Дубай Марина
+AE,84,kompas,Stella Di Mare Dubai,Dubai Marina
+AE,85,kompas,Suha Park Hotel Apartments APARTMENT,Bur Dubai
+AE,86,funsun,Swissotel Al Murooj (Ex. Roda Al Murooj Hotel & Suites),Городские отели Дубая (Даунтаун)
+AE,86,kompas,Swissotel Al Murooj Hotel,Downtown
+AE,87,funsun,The Abu Dhabi EDITION,Абу-Даби
+AE,88,kompas,The Dubai Edition,Downtown
+AE,89,funsun,The First Collection Marina,Дубай Марина
+AE,89,kompas,"The First Collection Marina, Dubai, A Tribute Portfolio Hotel",Dubai Marina
+AE,90,funsun,The Ritz-Carlton DIFC Downtown Dubai,Городские отели Дубая (Шейх Заед Роуд)
+AE,90,kompas,The Ritz-Carlton DIFC Downtown Dubai (ex. The Ritz Carlton DIFC),D.I.F.C.
+AE,91,funsun,The Ritz-Carlton Dubai,Джумейра
+AE,91,kompas,"The Ritz-Carlton, Dubai",Jumeirah
+AE,92,kompas,Time Asma Hotel,Al Barsha
+AE,93,funsun,Two Seasons Hotel & Apartments,Аль Барша
+AE,93,kompas,Two Seasons Hotel And Apartments Dubai,Al Barsha
+AE,94,funsun,Umm Al Quwain Beach Hotel,Умм-аль-Кувейн
+AE,94,kompas,Umm Al Quwain Beach Hotel,Umm Al Quwain
+AE,95,funsun,Voco Dubai,Городские отели Дубая (Шейх Заед Роуд)
+AE,95,kompas,"Voco Dubai, an IHG Hotel",World Trade Centre
+AE,96,funsun,Voco Dubai The Palm,Пальма Джумейра
+AE,96,kompas,Voco Dubai The Palm,Palm Jumeirah
+AE,97,funsun,W Abu Dhabi – Yas Island,Остров Яс
+AE,97,kompas,W Abu Dhabi,Yas Island
+AE,98,funsun,Wyndham Residences The Palm,Пальма Джумейра
+AE,99,funsun,Royal Hotel,Городские отели Шарджи
+AE,99,kompas,Royal Hotel Sharjah,Sharjah
+AE,99,selfie,Royal Hotel Sharjah,Sharjah City
+AE,100,kazunion,Sahara Beach Resort and Spa (Ex: Royal Beach Resort),Шарджа-Пляж
+TR,1,funsun,AHC Old City Hotel (ex. Zurich Hotel Laleli),Лалели
+TR,1,kompas,AHC HOTEL OLD CITY (Ex.Zurich Hotel),Лалели
+TR,1,selfie,Zurich Hotel Istanbul,Laleli
+TR,2,kompas,AHC HOTEL TAKSIM (Ex.Villa Zurich ),Бейоглу
+TR,2,selfie,Taksim Hotel (Ex. Hotel Villa Zurich),Beyoglu
+TR,3,funsun,Alfa Hotel Istanbul,Аксарай
+TR,3,kompas,ALFA HOTEL,Аксарай
+TR,3,selfie,Alfa Hotel Istanbul,Fatih
+TR,4,funsun,All Seasons Hotel,Лалели
+TR,4,kompas,ALL SEASONS HOTEL,Фатих
+TR,4,selfie,All Seasons Istanbul,Fatih
+TR,5,funsun,Alpinn Hotel Due Boutique,Фатих
+TR,5,selfie,Alpinn Due,Fatih
+TR,6,funsun,Aprilis Deluxe Hotel,Султанахмет
+TR,6,kompas,APRILIS DELUXE,Султанахмет
+TR,6,selfie,Aprilis Deluxe Hotel,Fatih
+TR,7,selfie,Aprilis Hotel,Fatih
+TR,8,funsun,Armada Istanbul Old City Hotel,Султанахмет
+TR,9,funsun,Atik Palace Hotel,Шишли
+TR,9,selfie,Atik Palace Hotel Sisli,Sisli
+TR,10,funsun,Hotel Bergama - HT Hotels,Лалели
+TR,10,selfie,Bergama Hotel,Fatih
+TR,11,funsun,The Biancho Hotel Old City,Султанахмет
+TR,11,selfie,Biancho Old City,Fatih
+TR,12,kompas,BLUE MARMARAY HOTEL LALELI,Лалели
+TR,13,funsun,Budo Hotel,Лалели
+TR,13,selfie,Budo Hotel,Fatih
+TR,14,funsun,Ciragan Palace Kempinski,Бешикташ
+TR,15,kompas,CROWNE PLAZA ISTANBUL FLORYA,Бакыркёй
+TR,16,kompas,CVK PARK BOSPHORUS HOTEL ISTANBUL,Бейоглу
+TR,16,kompas,CVK PARK BOSPHORUS HOTEL ISTANBUL,Таксим
+TR,16,selfie,Cvk Park Bosphorus,Beyoglu
+TR,17,funsun,Decamondo Hotel,Бейоглу
+TR,17,selfie,"Decamondo Galata, The Tribute Portfolio Hotel BOUTIQUE LUXURY",Beyoglu
+TR,18,funsun,Deluxe Newport Hotel,Султанахмет
+TR,19,selfie,Diamond Royal,Sirkeci
+TR,20,funsun,Divan Istanbul Hotel Taksim,Таксим
+TR,20,kompas,DIVAN ISTANBUL,Таксим
+TR,21,funsun,Dosso Dossi Hotel Old City,Фатих
+TR,21,kompas,DOSSO DOSSI OLD CITY - SULTANAHMET,Султанахмет
+TR,21,selfie,Dosso Dossi Old City Sultanahmet,Fatih
+TR,22,funsun,Dosso Dossi Hotels Laleli,Лалели
+TR,22,kompas,DOSSO DOSSI LALELI,Лалели
+TR,22,selfie,Dosso Dossi Laleli Boutique Hotel,Fatih
+TR,23,funsun,Elite World Comfy Istanbul Taksim,Таксим
+TR,23,kompas,ELITE WORLD COMFY (ex. ELITE WORLD PRESTIGE),Таксим
+TR,23,selfie,Elite World Comfy,Beyoglu
+TR,24,funsun,Elite World Hotel,Таксим
+TR,24,kompas,ELITE WORLD ISTANBUL TAKSIM,Таксим
+TR,24,selfie,Elite World Taksim,Taksim
+TR,25,selfie,Emin 2 Laleli,Fatih
+TR,26,kompas,EMIN HOTEL LALELI,Лалели
+TR,27,kompas,EMIN KOCAK THERMAL HOTEL & SPA,Ургюп
+TR,28,funsun,Gedik Pasa Konagi,Кумкапы
+TR,28,selfie,Gedik Pasa Konagi,Fatih
+TR,29,funsun,Grand Makel Topkapi,Топкапы
+TR,29,kompas,GRAND MAKEL HOTEL,Топкапы
+TR,29,selfie,Grand Makel Topkapi,Zeytinburnu
+TR,30,funsun,Grand Mark Hotel,Кумкапы
+TR,31,selfie,Grand Milan,Fatih
+TR,32,funsun,Great Fortune Design Hotel,Султанахмет
+TR,32,kompas,GREAT FORTUNE DESIGN,Султанахмет
+TR,32,selfie,Great Fortune Design Hotel,Fatih
+TR,33,funsun,Great Fortune Hotel & Spa,Султанахмет
+TR,33,kompas,GREAT FORTUNE HOTEL SPA,Султанахмет
+TR,33,selfie,Great Fortune Sultanahmet,Sultanahmet
+TR,34,kompas,HAGIA SOFIA MANSIONS ISTANBUL,Султанахмет
+TR,35,selfie,Hotel Bazaar Old City,Fatih
+TR,36,funsun,Hotellino Sirkeci,Сиркеджи
+TR,36,selfie,Hotellino Istanbul,Fatih
+TR,37,selfie,INTERCONTINENTAL ISTANBUL,Taksim
+TR,38,selfie,Joyway Sultanahmet,Fatih
+TR,39,kompas,KAYA KAPI PREMIUM CAVES,Ургюп
+TR,40,selfie,Klas Hotel,Fatih
+TR,41,selfie,Menalo Premium,Arnavutkoy
+TR,42,funsun,Mercure Istanbul Bomonti,Шишли
+TR,42,kompas,MERCURE ISTANBUL BOMONTI,Таксим
+TR,43,selfie,Midtown Hotel Istanbul,Beyoglu
+TR,44,kompas,MOVENPICK HOTEL ISTANBUL GOLDEN HORN,Эюп
+TR,45,kompas,MUKARNAS PERA HOTEL,Таксим
+TR,45,selfie,Mukarnas Pera,Beyoglu
+TR,46,funsun,New Emin Hotel,Аксарай
+TR,46,kompas,NEW EMIN HOTEL,Фатих
+TR,46,selfie,New Emin Hotel,Fatih
+TR,47,funsun,Nex Hotel Istanbul,Шишли
+TR,47,kompas,NEX HOTEL,Шишли
+TR,47,selfie,Nex Hotel Luxury,Sisli
+TR,48,selfie,Orka Royal,Fatih
+TR,49,funsun,Radisson Blu Hotel Pera,Пера
+TR,49,kompas,RADISSON BLU ISTANBUL PERA,Пера
+TR,49,selfie,Radisson Blu Pera,Beyoglu
+TR,50,funsun,Ramada by Wyndham Istanbul Grand Bazaar,Фатих
+TR,50,kompas,RAMADA BY WYNDHAM ISTANBUL GRAND BAZAAR,Фатих
+TR,50,selfie,Ramada by Wyndham Grand Bazaar,Fatih
+TR,51,funsun,Ramada by Wyndham Istanbul Taksim,Бейоглу
+TR,51,selfie,Ramada by Wyndham Taksim,Beyoglu
+TR,52,funsun,Rixos Pera Istanbul,Бейоглу
+TR,52,kompas,RIXOS PERA,Бейоглу
+TR,52,selfie,Rixos Pera,Beyoglu
+TR,53,funsun,Sari Konak Hotel,Султанахмет
+TR,54,funsun,Seven Days Hotel,Султанахмет
+TR,54,kompas,SEVEN DAYS HOTEL,Султанахмет
+TR,54,selfie,Sevendays Hotel,Fatih
+TR,55,funsun,Skalion Hotel,Кумкапы
+TR,55,kompas,SKALION HOTEL,Фатих
+TR,55,selfie,Skalion Hotel Spa,Fatih
+TR,56,funsun,Sultanhamit Hotel,Султанахмет
+TR,56,kompas,SULTAN HAMIT HOTEL,Султанахмет
+TR,56,selfie,Sultan Hamit Hotel,Fatih
+TR,57,selfie,Sultanahmet Inn Hotel,Fatih
+TR,58,funsun,Sultania Hotel,Сиркеджи
+TR,58,kompas,SULTANIA HOTEL,Сиркеджи
+TR,58,selfie,Sultania Hotel Istanbul,Fatih
+TR,59,funsun,Sura Design Hotel & Suites Boutique,Султанахмет
+TR,59,selfie,Sura Design Hotel Suites,Fatih
+TR,60,kompas,SURA LUXURY MILION & SPA (EX VOGUE HOTEL SUPREME ISTANBUL),Султанахмет
+TR,60,selfie,Sura Luxury Million Spa,Fatih
+TR,61,funsun,Taksim Metropark Hotel,Таксим
+TR,62,funsun,The Bosfor Hotel,Лалели
+TR,62,kompas,THE BOSFOR HOTEL,Фатих
+TR,62,selfie,The Bosfor Hotel,Fatih
+TR,63,kompas,THE GALATA GLORY HOTEL,Бейоглу
+TR,64,kompas,UTOPIA CAVE CAPPADOCIA,Ургюп
+TR,65,funsun,Windsor Hotel & Convention Center,Байрампаша
+TR,65,selfie,Windsor Hotel & Convention Center,Bayrampasa
+TR,66,funsun,Yusufpasa Konagi,Султанахмет
+TR,66,kompas,YUSUF PASA KONAGI HOTEL,Султанахмет
+TR,66,selfie,Yusufpasa Konagi,Fatih
+TH,1,kompas,AIRPORT RESORT & SPA,Пхукет
+TH,2,kompas,Ambassador Bangkok,Бангкок
+TH,3,kompas,ANANTARA HUA HIN,Хуа Хин
+TH,4,kompas,ANANTARA MAI KHAO PHUKET VILLAS,Маи Кхао Бич
+TH,5,kompas,ANDAMAN BEACH HOTEL PHUKET HANDWRITTEN COLLECTION,Патонг
+TH,5,selfie,Andaman Beach - Handwritten Collection,Patong
+TH,6,kompas,ANDAMAN BEACH SUITES,Патонг
+TH,6,selfie,Andaman Beach Suites,Patong
+TH,7,kompas,ANDAMANTRA RESORT & VILLA PHUKET,Патонг
+TH,7,selfie,Andamantra Resort Villas,Patong
+TH,8,kompas,Aonang Paradise Resort,Краби
+TH,8,selfie,Ao Nang Paradise,Ao Nang
+TH,9,funsun,Aqua Maya Phuket (ex. Di Pantai Boutique Beach Resort),Патонг
+TH,9,kompas,AQUA MAYA PHUKET BOUTIQUE HOTEL (EX DI PANTAI BOUTIQUE BEACH RESORT),Патонг
+TH,9,selfie,Aqua Maya Phuket,Patong
+TH,10,funsun,Azizi Boutique Hotel by Recall Hotels,Патонг
+TH,10,kompas,AZIZI BOUTIQUE HOTEL PATONG,Патонг
+TH,11,kompas,Baan Karon Resort,Карон
+TH,12,funsun,Baan SS Karon,Карон
+TH,12,kompas,BAAN SS KARON,Карон
+TH,12,selfie,Baan Ss Karon,Karon
+TH,13,kompas,BANDARA BEACH RESORT PHUKET,Панва
+TH,14,funsun,Bella Villa Cabana,Наклуа
+TH,15,kompas,BHUKITTA BOUTIQUE HOTEL PHUKET,Пхукет Сити
+TH,15,selfie,Bhukitta Boutique,Phuket-Town
+TH,16,kompas,BLU MONKEY HUB & HOTEL BANGTAO BEACH PHUKET,Бангтао
+TH,17,kompas,BLU MONKEY HUB & HOTEL PHUKET,Пхукет
+TH,17,selfie,Blu Monkey Hub&Hotel Phuket,Пхукет
+TH,18,kompas,BLUE BEACH GRAND RESORT & SPA,Чалонг бэй
+TH,18,selfie,Blue Beach Grand Resort,Rawai
+TH,19,funsun,Camelot Hotel Pattaya,Южная Паттайя
+TH,19,kompas,Camelot Hotel,Центральная Паттая
+TH,20,kompas,Cape Dara Resort,Вонг Амат
+TH,21,funsun,Chanakarn Pool Access Rawai,Муанг
+TH,21,selfie,Chanakarn Pool Access,Rawai
+TH,22,kompas,COCO BEACH HOTEL JOMTIEN,Джомтьен
+TH,22,kompas,Coco Beach Hotel Jomtien,Джомтьен
+TH,23,kompas,DINSO RESORT & VILLAS PHUKET VIGNETTE COLLECTION,Патонг
+TH,23,selfie,Dinso Resort Villas Vignette Collection,Patong
+TH,24,funsun,Fourium Pattaya Hotel and Serviced Residence,Южная Паттайя
+TH,24,kompas,Fourium Pattaya Hotel & Serviced Residence,Паттайя
+TH,25,funsun,Garden Sea View Resort,Наклуа
+TH,25,kompas,Garden Sea View Resort,Вонг Амат
+TH,26,funsun,Glow Pattaya,Южная Паттайя
+TH,26,kompas,Glow Pattaya,Центральная Паттая
+TH,27,kompas,GOLDEN PARADISE HOTEL PHUKET,Карон
+TH,27,selfie,Golden Paradise Hotel,Karon
+TH,28,kompas,GRANDE CENTRE POINT PATTAYA (Terminal 21),Центральная Паттая
+TH,29,kompas,HARMONY PATONG HOTEL,Патонг
+TH,29,selfie,Harmony Patong,Patong
+TH,30,kompas,Holiday Inn Pattaya,Центральная Паттая
+TH,31,funsun,Hotel J Inspired Pattaya,Паттайя
+TH,31,kompas,Hotel J Inspired,Центральная Паттая
+TH,32,kompas,HUA HIN MARRIOTT RESORT & SPA,Хуа Хин
+TH,32,selfie,Marriott Hua Hin,Hua Hin
+TH,33,kompas,iCHECK INN CHILL PATONG,Патонг
+TH,34,kompas,Jomtien Thani Hotel,Джомтьен
+TH,35,funsun,Kamalaya Koh Samui,Натьен
+TH,36,funsun,Kantary Bay,Панва Кейп
+TH,37,kompas,KANTARY BAY HOTEL RAYONG,Районг
+TH,37,kompas,Kantary Bay Hotel Rayong,Районг
+TH,38,kompas,KHAO LAK PALM BEACH RESORT,Као Лак
+TH,38,selfie,Khaolak Palm Beach,Khao Lak
+TH,39,kompas,Khaolak Emerald Beach Resort & Spa,Као Лак
+TH,40,kompas,Khaolak Laguna Resort,Као Лак
+TH,41,kompas,Khaolak Merlin Resort,Као Лак
+TH,41,selfie,Khaolak Merlin Resort,Khao Lak
+TH,42,kompas,Kokotel Krabi Oasis,Краби
+TH,43,kompas,LA FLORA KHAO LAK,Као Лак
+TH,44,selfie,La Flora Patong,Patong
+TH,45,kompas,LAMAI APARTMENT,Патонг
+TH,46,kompas,LE MERIDIEN PHUKET BEACH RESORT,Карон Нои
+TH,46,selfie,Le Meridien Phuket,Karon
+TH,47,kompas,LE MERIDIEN PHUKET MAI KHAO BEACH RESORT,Маи Кхао Бич
+TH,48,funsun,Lee Nova Hotel,Бангкок
+TH,49,funsun,Lewit Hotel Pattaya,Южная Паттайя
+TH,49,kompas,LEWIT HOTEL,Пратамнак
+TH,49,kompas,Lewit Hotel,Пратамнак
+TH,50,funsun,Long Beach Garden Hotel & Spa,Вонгамат Бич
+TH,50,kompas,Long Beach Garden Hotel & Pavillons,Вонг Амат
+TH,51,selfie,Marina Express Fisherman,Ao Nang
+TH,52,funsun,Mercure Pattaya Ocean Resort,Центральная Паттайя
+TH,53,kompas,MIRAGE PATONG PHUKET HOTEL,Патонг
+TH,53,selfie,Mirage Patong,Patong
+TH,54,kompas,NAMAKA RESORT KAMALA,Камала
+TH,54,selfie,Namaka Resort,Kamala
+TH,55,kompas,NH BOAT LAGOON PHUKET RESORT,Пхукет
+TH,55,selfie,Nh Boat Lagoon,Phuket-East
+TH,56,kompas,ON HOTEL PHUKET,Карон
+TH,56,selfie,On Hotel,Karon
+TH,57,kompas,OUTRIGGER KHAO LAK BEACH RESORT,Као Лак
+TH,57,selfie,Outrigger Khao Lak,Khao Lak
+TH,58,kompas,OUTRIGGER SURIN BEACH RESORT,Сурин
+TH,58,selfie,Outrigger Surin,Surin
+TH,59,selfie,Palm Paradise Ao Nang,Ao Nang
+TH,60,selfie,Par Phuket,Kathu
+TH,61,kompas,PARK HYATT BANGKOK,Бангкок
+TH,62,funsun,Patong Lamai Residence,Патонг
+TH,62,kompas,PATONG LAMAI RESIDENCE,Патонг
+TH,62,selfie,Patong Lamai Residence,Patong
+TH,63,kompas,Pavilions Phuket (The)(Adults Only 16+),Бангтао
+TH,64,kompas,PHOENIX GRAND PATONG HOTEL,Патонг
+TH,64,selfie,Phoenix Grand Hotel,Patong
+TH,65,kompas,PRINCESS KAMALA BEACHFRONT HOTEL,Камала
+TH,65,selfie,Princess Kamala Beachfront,Kamala
+TH,66,kompas,RADISSON RESORT LAYAN PHUKET (ex. LAYA RESORT PHUKET ISLAND),Лаян Бич
+TH,66,selfie,RADISSON RESORT LAYAN PHUKET,Layan
+TH,67,funsun,Recenta Phuket Suanluang,Муанг
+TH,67,kompas,RECENTA PHUKET SUANLUANG,Пхукет
+TH,67,selfie,Recenta Phuket Suanluang,Phuket-Town
+TH,68,funsun,Recenta Suite Phuket Suanluang,Муанг
+TH,68,kompas,RECENTA SUITE PHUKET SUANLUANG,Пхукет
+TH,69,kompas,Renaissance Resort & Spa,Маи Кхао Бич
+TH,70,kompas,Royal Phawadee Village,Патонг
+TH,70,selfie,Royal Phawadee Village,Patong
+TH,71,kompas,SAWASDEE VILLAGE,Ката
+TH,71,selfie,Sawasdee Village,Kata
+TH,72,kompas,Standard Pattaya Na Jomtien (The),На Джомтьен
+TH,73,kompas,Stay Resort Pattaya,Паттайя
+TH,74,kompas,SUGAR MARINA RESORT AVIATOR PHUKET AIRPORT,Маи Кхао Бич
+TH,74,selfie,Sugar Marina Aviator,Nai Yang
+TH,75,funsun,Sunday Beachfront View Jomtien Pattaya (ex. D@Sea Hotel),Джомтьен
+TH,75,kompas,Sunday Beachfront View Jomtien Pattaya (ex D@sea Hotel),Джомтьен
+TH,76,kompas,SUNSET VILLAGE BEACH RESORT,На Джомтьен
+TH,77,kompas,THE HAVEN KHAOLAK,Као Лак
+TH,78,funsun,The Holiday Resort Pattaya,Бангламунг
+TH,79,funsun,Tour De Phuket Hotel,Пхукет
+TH,79,kompas,TOUR DE PHUKET HOTEL,Пхукет
+TH,80,kompas,V VILLAS HUA HIN,Хуа Хин
+TH,81,kompas,WYNDHAM LA VITA PHUKET,Раваи
+TH,81,selfie,Wyndham La Vita,Rawai
+TH,82,funsun,Wyndham Phuket Airport (Wyndham Royal Lee Phuket),Най Янг
+TH,82,kompas,WYNDHAM PHUKET AIRPORT,Пхукет
+TH,82,selfie,Wyndham Phuket Airport,Nai Yang
+TH,83,funsun,XAYA Pool Access Resort,Чалонг
+TH,83,selfie,Xaya Pool Access Resort,Chalong
+EG,1,funsun,Pickalbatros Aqua Park Resort Sharm El Sheikh,Хадаба
+EG,1,kompas,Albatros Aqua Park,Рас Ум Эль Сид
+EG,1,selfie,Albatros Aqua Park Sharm,Hadaba
+EG,2,kompas,Beach Albatros Resort Sharm El Sheikh,Рас Ум Эль Сид
+EG,2,selfie,Albatros Beach Resort Sharm,Sharm El Maya
+EG,3,funsun,Pickalbatros Royal Albatros Moderna,Набк
+EG,3,kompas,Albatros Royal Moderna,Набк Бэй
+EG,3,selfie,Albatros Royal Moderna,Nabq Bay
+EG,4,funsun,Amarina Star Resort & Aqua Park (Ex. Raouf Star International),Набк
+EG,4,selfie,Star Resort & Aqua Park (Ex.Amarina),Nabq Bay
+EG,5,funsun,Amwaj Oyoun Resort & Casino,Набк
+EG,5,kompas,Amwaj Oyoun Resort & Spa Sharm El Sheikh,Набк Бэй
+EG,5,selfie,Amwaj Oyoun,Nabq Bay
+EG,6,funsun,Baron Resort,Рас Насрани
+EG,6,kompas,Baron Resort Sharm,Рас Назрани
+EG,6,selfie,Baron Resort,Montazah
+EG,7,funsun,Charmillion Club Aqua Park (ex. Sea Club Aqua Park),Набк
+EG,7,kompas,Charmillion Club Aqua Park,Набк Бэй
+EG,7,selfie,Charmillion Club Aquapark,Nabq Bay
+EG,8,funsun,Charmillion Club Resort (ex. Sea Club),Набк
+EG,8,kompas,Charmillion Club Resort,Набк Бэй
+EG,8,selfie,Charmillion Club Resort,Nabq Bay
+EG,9,funsun,Charmillion Gardens Aqua Park (ex. Sea Garden),Набк
+EG,9,kompas,Charmillion Gardens Aqua Park,Набк Бэй
+EG,9,selfie,Charmillion Gardens Aquapark,Nabq Bay
+EG,10,funsun,Cleopatra Luxury Resort,Шарм-эль-Шейх
+EG,10,kompas,Cleopatra Luxury Resort Sharm El Sheikh,Набк Бэй
+EG,10,selfie,Cleopatra Luxury Sharm,Nabq Bay
+EG,11,funsun,Cleopatra Luxury Resort Sharm El Sheikh - Adult Only,Набк
+EG,11,kompas,CLEOPATRA LUXURY RESORT SHARM (ADULTS ONLY +16),Шарм-эль-Шейх
+EG,11,selfie,Cleopatra Luxury Resort Sharm (Adults Only 16+),Nabq Bay
+EG,12,funsun,Concorde El Salam Front Area,Шарм-эль-Шейх
+EG,12,kompas,Concorde El Salam Hotel -Front,Шаркс Бэй
+EG,12,selfie,Concorde El Salam Front,Sharks Bay
+EG,13,funsun,Continental Plaza Beach & Aqua Park Resort,Наама Бей
+EG,13,kompas,Continental Plaza Beach,Шарм-эль-Шейх
+EG,13,selfie,Continental Plaza Beach Aquapark,Tiger Bay
+EG,14,funsun,Coral Sea Holiday Resort (Aqua Park),Шарм-эль-Шейх
+EG,14,kompas,Coral Sea Holiday Resort,Набк Бэй
+EG,14,selfie,Coral Sea Holiday Resort,Nabq Bay
+EG,15,funsun,Domina Coral Bay Aquamarine Beach,Шейх Коаст
+EG,15,kompas,Domina Coral Bay Aqua Marine Beach,Шарм-эль-Шейх
+EG,15,selfie,Domina Coral Bay Aquamarine Beach,Tiger Bay
+EG,16,funsun,Domina Coral Bay Aquamarine Beach Deluxe,Шейх Коаст
+EG,16,selfie,Domina Coral Bay Aquamarine Beach Deluxe,Tiger Bay
+EG,17,funsun,Domina Coral Bay Bellavista,Шейх Коаст
+EG,17,kompas,Domina Coral Bay Bella Vista,Наама Бэй
+EG,17,selfie,Domina Coral Bay Bella Vista,Tiger Bay
+EG,18,funsun,Domina Coral Bay Harem Deluxe,Шейх Коаст
+EG,18,kompas,Domina Coral Bay Harem,Шарм-эль-Шейх
+EG,18,selfie,Domina Coral Bay Harem Deluxe,Tiger Bay
+EG,19,funsun,Domina Coral Bay Sultan Beach,Шейх Коаст
+EG,19,kompas,Domina Coral Bay Sultan Beach,Шарм-эль-Шейх
+EG,19,selfie,Domina Coral Bay Sultan Beach,Tiger Bay
+EG,20,funsun,Dreams Beach Resort,Шарм-эль-Шейх
+EG,20,kompas,Dreams Beach,Хадаба
+EG,20,selfie,Dreams Beach Resort,Ras Umm Sid
+EG,21,funsun,Dreams Vacation Resort,Шарм-эль-Шейх
+EG,21,kompas,Dreams Vacations,Хадаба
+EG,21,selfie,Dreams Vacations,Ras Umm Sid
+EG,22,funsun,Eden Rock,Шарм-эль-Шейх
+EG,22,kompas,EDEN ROCK HOTEL,Шарм-эль-Шейх
+EG,22,selfie,Eden Rock Hotel,Naama Bay
+EG,23,funsun,Edge by Rotana Sea Beach Aqua Park Resort,Набк
+EG,23,kompas,Edge Rotana Sea Beach (Ex.Sea Beach Resort & Aqua Park),Набк Бэй
+EG,23,selfie,Edge by Rotana Sea Beach Aquapark,Nabq Bay
+EG,24,selfie,Falcon Hills,Ras Umm Sid
+EG,25,funsun,Faraana Heights Aqua Park,Набк
+EG,25,kompas,Faraana Heights Aqua Park,Набк Бэй
+EG,25,selfie,Faraana Heights,Nabq Bay
+EG,26,kompas,Fortuna 5,Шарм-эль-Шейх
+EG,27,funsun,Gafy Resort Aqua Park,Шарм-эль-Шейх
+EG,27,kompas,Gafy Resort Aqua Park,Наама Бэй
+EG,27,selfie,Gafy Resort Aqua Park,Naama Bay
+EG,28,funsun,Ivy Cyrene Island Aqua Park Resort,Рас Насрани
+EG,28,kompas,Ivy Cyrene Island (Ex Cyrene Island Hotel),Шарм-эль-Шейх
+EG,28,selfie,Ivy Cyrene Aquapark Resort,Montazah
+EG,29,funsun,Jaz Dahabeya,Дахаб
+EG,29,kompas,Jaz Dahabeya,Дахаб
+EG,29,selfie,Jaz Dahabeya,Dahab
+EG,30,funsun,Jaz Fanara Resort & Residence,Шарм-эль-Шейх
+EG,30,kompas,Jaz Fanara Resort,Рас Ум Эль Сид
+EG,30,selfie,Jaz Fanara,Hadaba
+EG,31,funsun,Jaz Neo Naama Bay,Шарм-эль-Шейх
+EG,31,kompas,Jaz Neo Naama Bay (Ex Sol Y Mar Naama Bay),Наама Бэй
+EG,31,selfie,Jaz Neo Naama Bay,Naama Bay
+EG,32,funsun,Jolie Ville Resort & Casino Sharm El Sheikh,Наама Бей
+EG,32,kompas,Maritim Jolie Ville Resort & Casino Sharm El Sheikh,Шарм-эль-Шейх
+EG,32,selfie,Maritim Jolie Ville Resort Casino,Naama Bay
+EG,33,funsun,Retac Qunay Resort & Spa (ex. Le Meridien Dahab Resort),Дахаб
+EG,33,kompas,Le Meridien Dahab Resort,Дахаб
+EG,33,selfie,Retac Qunay Resort Spa,Dahab
+EG,34,funsun,Magic Life Redsina (ex. Iberotel Redsina),Шарм-эль-Шейх
+EG,34,kompas,Tui Magic Life Redsina (ex Iberotel Redsina),Шарм-эль-Шейх
+EG,34,kompas,Tui Magic Life Redsina (ex Iberotel Redsina),Набк Бэй
+EG,34,selfie,Tui Magic Life Redsina (ex.Iberotel),Nabq Bay
+EG,35,funsun,Monte Carlo Sharm Resort Spa & Aqua Park,Шарм-эль-Шейх
+EG,35,kompas,Monte Carlo Sharm,Хадаба
+EG,35,selfie,Monte Carlo Sharm Resort,Ras Umm Sid
+EG,36,funsun,Naama Waves Hotel,Наама Бей
+EG,37,funsun,Novotel Beach,Наама Бей
+EG,37,kompas,Novotel Beach Sharm El Sheikh,Наама Бэй
+EG,37,selfie,Novotel Beach Naama Bay,Naama Bay
+EG,38,kompas,Nubian Island,Набк Бэй
+EG,39,kompas,Nubian Village,Набк Бэй
+EG,40,funsun,Old Vic Sharm Resort,Хадаба
+EG,40,selfie,Old Vic Sharm,Hadaba
+EG,41,funsun,Palma Di Sharm Resort & Aqua Park,Шарм-эль-Шейх
+EG,41,kompas,PALMA DI SHARM RESORT,Шарм-эль-Шейх
+EG,41,selfie,Palma di Sharm Resort,Naama Bay
+EG,42,funsun,Parrotel Aqua Park Resort,Набк
+EG,42,kompas,Parrotel Aqua Park Resort (Ex.Park Inn),Набк Бэй
+EG,42,selfie,Parrotel Aquapark,Nabq Bay
+EG,43,funsun,Regency Plaza Aqua Park & SPA,Набк
+EG,43,kompas,Regency Plaza Aqua Park& Spa Resort,Набк Бэй
+EG,43,selfie,Regency Plaza Aquapark,Nabq Bay
+EG,44,funsun,Rehana Sharm Resort Aqua Park & Spa,Шарм-эль-Шейх
+EG,44,kompas,Rehana Sharm Resort Aqua Park & Spa,Набк Бэй
+EG,44,selfie,Rehana Resort,Nabq Bay
+EG,45,funsun,Rehana Royal Beach Resort Aqua Park & Spa,Шарм-эль-Шейх
+EG,45,kompas,Rehana Royal Beach Resort Aqua Park & Spa,Набк Бэй
+EG,45,selfie,Rehana Royal Beach Aquapark,Nabq Bay
+EG,46,funsun,Renaissance Sharm El Sheikh Golden View Beach Resort,Шарм-эль-Шейх
+EG,46,kompas,Renaissance Sharm El Sheikh Golden View Beach Resort,Рас Ум Эль Сид
+EG,46,selfie,Renaissance Sharm Golden View,Hadaba
+EG,47,funsun,Rixos Sharm El Sheikh (Adult Only 18+),Набк
+EG,47,kompas,Rixos Sharm El Sheikh Luxury. (18+),Набк Бэй
+EG,47,selfie,Rixos Sharm El Sheikh Luxury (Adults Only 18+),Nabq Bay
+EG,48,kompas,Rixos Sharm El Sheikh Luxury,Набк Бэй
+EG,49,funsun,Sharm Bride Aqua Hotel & Spa,Набк
+EG,49,kompas,Sharm Bride Resort Aqua Park & Spa (ex. Aqua Hotel Resort & Spa),Шарм-эль-Шейх
+EG,49,selfie,Sharm Bride Aqua,Nabq Bay
+EG,50,funsun,Sharm Dreams Vacation Club,Шарм-эль-Шейх
+EG,50,kompas,Sharm Dreams Vacation Club,Шарм-эль-Шейх
+EG,50,selfie,Sharm Dreams Vacation Club,Naama Bay
+EG,51,funsun,Sierra Hotel,Шаркс Бей
+EG,51,kompas,Sierra Sharm,Шаркс Бэй
+EG,51,selfie,Sierra Sharm,Montazah
+EG,52,funsun,Stella Di Mare Beach Hotel & Spa,Шарм-эль-Шейх
+EG,52,kompas,Stella Di Mare,Наама Бэй
+EG,52,selfie,Stella di Mare Beach Naama,Naama Bay
+EG,53,funsun,Sun Resort & Aqua Park (Ex. Amarina),Набк
+EG,53,selfie,Sun Resort & Aqua Park (ex.Amarina),Nabq Bay
+EG,54,funsun,Sunrise Arabian Beach Resort - Grand Select,Шаркс Бей
+EG,54,kompas,Sunrise Select Arabian Beach,Шаркс Бэй
+EG,54,selfie,Sunrise Arabian Beach,Sharks Bay
+EG,55,funsun,Sunrise Remal Beach,Рас Насрани
+EG,55,kompas,Sunrise Remal Beach Resort,Шарм-эль-Шейх
+EG,55,selfie,Sunrise Remal Beach,Montazah
+EG,56,funsun,Sunrise Remal Resort,Рас Насрани
+EG,56,kompas,Sunrise Remal Resort,Шарм-эль-Шейх
+EG,56,selfie,Sunrise Remal Resort,Montazah
+EG,57,funsun,Swissotel Sharm El Sheikh All Inclusive Collection,Наама Бей
+EG,57,kompas,Swissotel Sharm El Sheikh,Наама Бэй
+EG,57,kompas,Swissotel Sharm El Sheikh All Inclusive Collection,Наама Бэй
+EG,57,selfie,Swissotel Sharm El Sheikh,Naama Bay
+EG,58,kompas,TheLifeCo,Наама Бэй
+EG,59,kompas,Tirana Dahab Resort,Дахаб
+EG,60,funsun,Tivoli Hotel Aqua Park,Шарм-эль-Шейх
+EG,60,kompas,TIVOLI HOTEL AQUA PARK,Шарм-эль-Шейх
+EG,60,kompas,Tivoli Hotel Aqua Park,Хадаба
+EG,60,selfie,Tivoli Hotel Aquapark,Ras Umm Sid
+EG,61,funsun,Uni Sharm Aqua Park,Хадаба
+EG,61,kompas,Uni Sharm Aqua Park,Шарм-эль-Шейх
+EG,61,selfie,Uni Sharm Aquapark,Hadaba
+EG,62,funsun,V Hotel Sharm El Sheikh,Шаркс Бей
+EG,62,kompas,V Hotel Sharm El Sheikh (ex. Pyramisa Beach),Шарм-эль-Шейх
+EG,62,selfie,V Hotel Sharm El Sheikh (ex.Pyramisa),Sharks Bay
+EG,63,funsun,Verginia Sharm Resort & Aqua Park,Хадаба
+EG,63,kompas,Verginia Sharm Resort & Aqua Park,Хадаба
+EG,63,selfie,Verginia Sharm Resort Aquapark,Ras Umm Sid
+EG,64,funsun,Viking Club,Шарм-эль-Шейх
+EG,64,kompas,VIKING CLUB,Шарм-эль-Шейх
+EG,64,selfie,Viking Club,Naama Bay
+EG,65,funsun,Xperience St. George,Хадаба
+EG,65,kompas,Xperience St.George Homestay,Хадаба
+EG,65,selfie,Xperience St.George,Ras Umm Sid
+VN,1,crystalbay,3A Sunset Hotel,ан Той
+VN,2,crystalbay,Amerys Boutique Hotel Phu Quoc,Бай Чыонг
+VN,2,kompas,Amerys Boutique Hotel Phu Quoc,Bai Truong
+VN,3,kompas,"AMERYS Hotel Phu Quoc,",Фукуок
+VN,4,funsun,Boulevard Hotel Phu Quoc,Фукуок
+VN,5,kompas,"Camia Resort & Spa,",Фукуок
+VN,6,crystalbay,Casa De Lumia Hotel,ан Той
+VN,6,kompas,"Casa de Lumia Hotel & Apartment Phu Quoc,",Фукуок
+VN,7,crystalbay,Combine Roulette 4* Phu Quoc Hotel,Фукуок
+VN,8,crystalbay,Combine Roulette 5* Phu Quoc Hotel,Фукуок
+VN,9,crystalbay,Daisy Resort,Фукуок
+VN,10,funsun,DayStar Hotel Phu Quoc,Фукуок
+VN,11,funsun,Duo By Casepia Phu Quoc,Фукуок
+VN,12,crystalbay,Gaia Hotel Phu Quoc,Фукуок
+VN,12,funsun,Gaia Hotel Phu Quoc,Фукуок
+VN,12,kompas,Gaia Hotel Phu Quoc,Фукуок
+VN,13,funsun,Golden Daisy Hotel Phu Quoc,Фукуок
+VN,14,funsun,Grand Bay Hotel Phu Quoc,Фукуок
+VN,14,kompas,"Grand Bay Hotel,",Фукуок
+VN,15,crystalbay,Hanh Ngoc Bungalow,Дуонг Донг
+VN,16,crystalbay,Herbal Resort & Spa,Куа Дуонг
+VN,16,funsun,Herbal Resort & Spa,Фукуок
+VN,16,kompas,"Herbal Resort,",Фукуок
+VN,17,kompas,Hoa Binh Phu Quoc Resort,Duong Dong
+VN,18,crystalbay,Isola Boutique Hotel,Дуонг Донг
+VN,18,kompas,Isola Boutique Hotel,Duong Dong
+VN,19,kompas,"KLC Holiday Phu Quoc,",Фукуок
+VN,20,crystalbay,La Casa Resort Phu Quoc,Фукуок
+VN,20,funsun,La Casa Resort Phu Quoc,Фукуок
+VN,21,funsun,La Mer Resort Phu Quoc,Фукуок
+VN,21,kompas,"La Mer Phu Quoc Resort,",Фукуок
+VN,22,funsun,La Vita Bliss Hotel Phu Quoc (ex. Bliss Hotel),Фукуок
+VN,22,kompas,La Vita Bliss Hotel Phu Quoc,Bai Truong
+VN,23,crystalbay,La Vita Marina Hotel Phu Quoc,Бай Чыонг
+VN,23,kompas,La Vita Marina Hotel Phu Quoc,Bai Truong
+VN,24,crystalbay,La Vita Serenity Hotel Phu Quoc,ан Той
+VN,24,funsun,La Vita Serenity Hotel Phu Quoc (ex.Mey Mansion Hotel),Фукуок
+VN,24,kompas,La Vita Senerity Hotel Phu Quoc,An Thoi
+VN,25,kompas,"Lahana Resort & Spa Phu Quoc,",Фукуок
+VN,26,kompas,"Le Garden Resort & Spa Phu Quoc,",Duong To
+VN,27,crystalbay,Leaf Hotel Phu Quoc,Фукуок
+VN,27,funsun,Leaf Hotel Phu Quoc,Фукуок
+VN,28,crystalbay,Levan Hotel,Фукуок
+VN,28,funsun,Levan Hotel Phu Quoc,Фукуок
+VN,29,funsun,Luxor Boutique Hotel Phu Quoc,Фукуок
+VN,29,kompas,Luxor Boutique Hotel Phu Quoc,Duong Dong
+VN,30,funsun,Mareva Khem Beach Hotel Phu Quoc,Фукуок
+VN,30,kompas,"Mareva Khem Beach Hotel Phu Quoc,",Фукуок
+VN,31,funsun,Maris Beach Hotel,Фукуок
+VN,32,crystalbay,Movenpick Resort Waverly Phu Quoc Signature,Куа Дуонг
+VN,32,kompas,"Movenpick Resort Waverly,",Фукуок
+VN,33,crystalbay,Movenpick Villas And Residences Phu Quoc Signature,Куа Дуонг
+VN,34,crystalbay,New World Phu Quoc Resort Signature,ан Той
+VN,34,funsun,New World Phu Quoc Resort - SPA,Фукуок
+VN,35,crystalbay,Night Sea Hotel,Дуонг Донг
+VN,35,funsun,Night Sea Hotel,Фукуок
+VN,36,funsun,Phu Quoc Bambusa Resort,Фукуок
+VN,37,crystalbay,Premier Residences Phu Quoc Emerald Bay Managed by Accor,ан Той
+VN,37,funsun,Premier Residences Phu Quoc Emerald Bay - SPA,Фукуок
+VN,38,crystalbay,Premier Village Phu Quoc Signature,ан Той
+VN,38,kompas,"Premier Village Phu Quoc,",Фукуок
+VN,38,kompas,Premier Village Phu Quoc#,Фукуок
+VN,39,crystalbay,Pullman Phu Quoc Beach Resort Signature,Дуонг до
+VN,40,funsun,Rainforest Resort Phu Quoc,Фукуок
+VN,41,crystalbay,"Rixos Phu Quoc, Viet Nam",ан Той
+VN,41,crystalbay,"Rixos Phu Quoc, Viet Nam Signature",ан Той
+VN,41,kompas,"Rixos Phu Quoc,",Фукуок
+VN,41,kompas,Rixos Phu Quoc,An Thoi
+VN,42,funsun,Santa Garden Resort Phu Quoc,Фукуок
+VN,43,crystalbay,Solmira Hotel,Бай Чыонг
+VN,44,kompas,"Sunday Boutique Hotel,",Фукуок
+VN,45,kompas,"Sunset Sanato Beach Club,",Фукуок
+VN,46,crystalbay,Tahiti Beach Hotel,Дуонг Донг
+VN,46,kompas,"Tahiti Beach Hotel,",Duong Dong
+VN,47,crystalbay,Tahiti Central Hotel,Дуонг Донг
+VN,47,kompas,"Tahiti Central Hotel,",Duong Dong
+VN,48,crystalbay,Tahiti Resort,Дуонг Донг
+VN,48,kompas,"Tahiti Resort,",Duong Dong
+VN,49,crystalbay,The Palmy Phu Quoc Resort & Spa,Дуонг до
+VN,49,kompas,"The Palmy Phu Quoc Resort & Spa,",Duong Dong
+VN,50,kompas,"The Residence Resort & Villas Phu Quoc,",Duong To
+VN,51,funsun,The Up Phu Quoc,Фукуок
+VN,51,kompas,The Up Phu Quoc,Duong To
+VN,52,funsun,TK Phu Quoc Hotel,Фукуок
+VN,53,crystalbay,Tom Hill Boutique Resort & Spa Phu Quoc,Дуонг Донг
+VN,53,funsun,Tom Hill Boutique Resort & Spa,Фукуок
+VN,54,crystalbay,TTC Lotus Hotel,Дуонг до
+VN,54,kompas,TTC Lotus Hotel,Duong To
+VN,55,funsun,Vinholidays Fiesta Phu Quoc,Фукуок
+VN,56,kompas,"Viona Beach Hotel - Waterfront Marina,",Фукуок
+VN,57,crystalbay,WorldHotels Long Beach Resort Phu Quoc,CUA LAP
+VN,57,crystalbay,WorldHotels Long Beach Resort Phu Quoc Signature,CUA LAP
+VN,57,kompas,WorldHotels Long Beach Resort Phu Quoc,Cua Lap
+VN,58,funsun,YNG - Luxor Resort (ex. Y Village Beach Resort Phu Quoc),Фукуок
