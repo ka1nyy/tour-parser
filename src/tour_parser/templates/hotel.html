@@ -6,6 +6,7 @@
 <p class="soft lead">
 {% for name, operators in other_names(hotel.hotel, offers).items() %}{{ operators }}: {{ name }}<br>
 {% endfor %}{{ hotel.area }}. Самое дешёвое на каждый день за {{ form.party }} с перелётом, в тенге. Цена открывает страницу оператора.</p>
+{% include "watch_button.html" %}
 <div class="scroll"><table>
 <thead><tr><th>Заезд</th><th>Вариант</th>
 {% for operator in sellers %}<th class="price">{{ operator.name }}</th>{% endfor %}</tr></thead>

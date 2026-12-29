@@ -1,0 +1,13 @@
+{% if watched %}
+<p class="watch">Вы уже следите за {{ "этим отелем" if "hotel" in fields else "этим поиском" }}. <a href="/watches">Слежение</a></p>
+{% elif may_watch and reading %}
+<p class="watch soft">Следить можно будет, когда ответят все операторы.</p>
+{% elif may_watch %}
+<form method="post" action="/watches" class="watch">
+{%- for name, value in fields.items() %}
+  <input type="hidden" name="{{ name }}" value="{{ value }}">
+{%- endfor %}
+  <button class="quiet">Следить за ценой</button>
+  <span class="soft">{{ promise(hotel="hotel" in fields, max_price=form.max_price) }}</span>
+</form>
+{% endif %}

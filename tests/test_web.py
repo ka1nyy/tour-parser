@@ -13,11 +13,14 @@ import pytest
 from samo_site import DAY as SITE_DAY
 from samo_site import Site, Tour
 from starlette.testclient import TestClient
+from telegram_bot import CHAT, TOKEN, Bot
 
+from tour_parser import telegram
 from tour_parser.models import Stay, Trip
 from tour_parser.party import Party
 from tour_parser.reader import Reader
 from tour_parser.store import Store
+from tour_parser.watch import Schedule
 from tour_parser.web import create_app, serve
 from tour_parser.wording import nights
 
@@ -66,8 +69,9 @@ def wait(reader: Reader, trip: Trip) -> None:
 
 
 @pytest.fixture
-def client(tmp_path: Path, reader: Reader) -> TestClient:
-    return TestClient(create_app(tmp_path / "tours.db", reader), base_url="http://127.0.0.1")
+def client(tmp_path: Path, reader: Reader, connect: Callable[[], httpx.AsyncClient]) -> TestClient:
+    app = create_app(tmp_path / "tours.db", reader, connect)
+    return TestClient(app, base_url="http://127.0.0.1")
 
 
 @pytest.fixture
@@ -411,3 +415,103 @@ def test_unknown_pages(filled: TestClient) -> None:
 )
 def test_russian_plurals(number: int, text: str) -> None:
     assert nights(number) == text
+
+
+def hidden_fields(page: str) -> dict[str, str]:
+    form = page.split('<form method="post" action="/watches"')[1].split("</form>")[0]
+    return dict(re.findall(r'<input type="hidden" name="([^"]+)" value="([^"]*)">', form))
+
+
+def test_a_search_can_be_watched_from_its_page(filled: TestClient, store: Store) -> None:
+    page = plain(filled.get("/", params={**FORM, "max_price": "600000"}).text)
+    assert "Сообщу, когда появится вариант до 600 000 или такой подешевеет." in page
+    fields = hidden_fields(page)
+    assert fields["max_price"] == "600000" and fields["from"] == "2027-01-06"
+    answer = filled.post("/watches", data=fields, follow_redirects=False)
+    assert (answer.status_code, answer.headers["location"]) == (303, "/watches")
+    [watch] = store.watches()
+    assert (watch.trip, watch.max_price, watch.hotel_key) == (TRIP, 600_000, None)
+    page = plain(filled.get("/watches").text)
+    assert "Алматы → ОАЭ, 6 янв, 7 ночей, на двоих" in page
+    assert '<a href="https://op/1" rel="noreferrer" target="_blank"><b>500 000</b></a>' in page
+    assert "у KOMPAS, Sun &lt;b&gt;Bay&lt;/b&gt;, 6 янв." in page
+    again = plain(filled.get("/", params={**FORM, "max_price": "600000"}).text)
+    assert "Вы уже следите за этим поиском" in again and "Следить за ценой" not in again
+    filled.post("/watches", data=fields)
+    assert len(store.watches()) == 1
+    assert "Слежение за ценами: 1" in filled.get("/").text
+
+
+def test_a_hotel_can_be_watched_and_the_watch_removed(filled: TestClient, store: Store) -> None:
+    page = filled.get("/hotel/sun-b-bay-b", params=FORM).text
+    assert "Сообщу, когда этот отель подешевеет на какой-нибудь из дней." in page
+    filled.post("/watches", data=hidden_fields(page))
+    [watch] = store.watches()
+    assert (watch.hotel_key, watch.hotel) == ("sun-b-bay-b", "Sun <b>Bay</b>")
+    page = filled.get("/watches").text
+    assert "Sun &lt;b&gt;Bay&lt;/b&gt;: Алматы → ОАЭ" in page
+    assert 'href="/hotel/sun-b-bay-b?origin=ALA&amp;country=AE&amp;from=2027-01-06' in page
+    assert "Вы уже следите за этим отелем" in filled.get("/hotel/sun-b-bay-b", params=FORM).text
+    filled.post(f"/watches/{watch.id}/remove")
+    assert store.watches() == []
+    assert "Пока вы ни за чем не следите" in filled.get("/watches").text
+
+
+def test_a_watch_shows_its_news(
+    client: TestClient, store: Store, reader: Reader, sites: dict[str, Site]
+) -> None:
+    trip = replace(TRIP, first_day=SITE_DAY, last_day=SITE_DAY)
+    form = {**FORM, "from": SITE_DAY.isoformat(), "to": SITE_DAY.isoformat()}
+    sites["kompas"].tours = [Tour(price=600_000)]
+    client.post("/search", data=form)
+    wait(reader, trip)
+    client.post("/watches", data=hidden_fields(client.get("/", params=form).text))
+    sites["kompas"].tours = [Tour(price=540_000)]
+    # The page reads the watched search on its own once it is due.
+    assert reader.read_watched(Schedule()) is None
+    store.record_search(trip, NOW - timedelta(hours=5))
+    assert reader.read_watched(Schedule()) == trip
+    wait(reader, trip)
+    page = plain(client.get("/watches").text)
+    assert "Sun Bay Hotel 4*</a>, " in page
+    assert "540 000 у KOMPAS, дешевле на 60 000 (10%)" in page
+    assert "<b>540 000</b></a> у KOMPAS" in page
+    assert "В начале слежения было от 600 000." in page
+    assert "Новостей за сутки: 1" in client.get("/").text
+
+
+def test_telegram_is_connected_on_the_page_and_the_token_is_not_shown(
+    client: TestClient, store: Store, bot: Bot
+) -> None:
+    page = client.get("/watches").text
+    assert "@BotFather" in page and "/newbot" in page
+    refused = client.post("/telegram", data={"token": "987654321:AAH" + "y" * 30, "chat": ""})
+    assert refused.status_code == 400 and "не узнал токен" in refused.text
+    client.post("/telegram", data={"token": TOKEN, "chat": ""})
+    assert bot.texts == [telegram.GREETING]
+    page = client.get("/watches").text
+    assert f"бот 123456789, чат {CHAT}" in page and TOKEN.split(":")[1] not in page
+    client.post("/telegram/remove")
+    assert telegram.stored(store) is None
+
+
+def test_other_sites_cannot_change_the_watches(filled: TestClient, store: Store) -> None:
+    foreign = {"Origin": "https://evil.example"}
+    assert filled.post("/watches", data=FORM, headers=foreign).status_code == 403
+    assert filled.post("/telegram", data={"token": TOKEN}, headers=foreign).status_code == 403
+    assert filled.post("/watches/1/remove", headers=foreign).status_code == 403
+    assert store.watches() == [] and telegram.stored(store) is None
+
+
+def test_a_search_is_watched_only_when_every_operator_has_answered(
+    filled: TestClient, reader: Reader
+) -> None:
+    reader._waiting.add(TRIP)
+    page = filled.get("/", params=FORM).text
+    assert "когда ответят все операторы" in page and "Следить за ценой" not in page
+
+
+def test_past_days_cannot_be_watched(client: TestClient) -> None:
+    past = {**FORM, "from": "2020-01-01", "to": "2020-01-02"}
+    assert "Следить за ценой" not in client.get("/", params=past).text
+    assert "уже прошли" in client.post("/watches", data=past).text

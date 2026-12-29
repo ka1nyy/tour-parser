@@ -1,11 +1,15 @@
+import asyncio
+import logging
 import socket
 import webbrowser
-from collections.abc import AsyncIterator, Mapping
+from collections.abc import AsyncIterator, Callable, Mapping
 from contextlib import asynccontextmanager, closing
+from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urlsplit
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 
+import httpx
 import uvicorn
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
@@ -17,6 +21,8 @@ from starlette.responses import RedirectResponse, Response
 from starlette.routing import Route
 from starlette.templating import Jinja2Templates
 
+from tour_parser import telegram
+from tour_parser.client import new_http
 from tour_parser.compare import (
     cheapest_per_day,
     cheapest_per_hotel,
@@ -38,8 +44,9 @@ from tour_parser.models import (
 from tour_parser.party import COUPLE, MAX_ADULTS, Party, read_ages
 from tour_parser.places import CITIES, COUNTRIES
 from tour_parser.reader import Reader
-from tour_parser.store import Filters, PricePoint, Store
-from tour_parser.sync import RUNNING
+from tour_parser.store import Filters, News, Offer, PricePoint, Store, Watch
+from tour_parser.sync import REREAD_AFTER, RUNNING
+from tour_parser.watch import EVERY, Schedule, cheapest, is_over, start, trip_to_read
 from tour_parser.wording import (
     conditions,
     flight,
@@ -47,16 +54,26 @@ from tour_parser.wording import (
     local_time,
     long_day,
     money,
+    news_hotel,
+    news_rest,
     nights,
+    nights_between,
+    promise,
     room_beside,
     short_day,
     surcharge,
     thousands,
+    watch_title,
+    watch_wishes,
     weekday,
 )
 
+log = logging.getLogger(__name__)
+
 ROWS_SHOWN = 100
-REREAD_AFTER = timedelta(hours=1)
+NEWS_SHOWN = 10
+# How often the page looks whether a watched search is due.
+TICK = 60
 CHART_WIDTH, CHART_HEIGHT = 160, 32
 OWN_HOSTS = ["127.0.0.1", "localhost"]
 SECURITY_HEADERS = {
@@ -78,6 +95,11 @@ _templates.env.filters.update(
     thousands=thousands,
     weekday=weekday,
     long_day=long_day,
+    news_hotel=news_hotel,
+    news_rest=news_rest,
+    nights_between=nights_between,
+    watch_title=watch_title,
+    watch_wishes=watch_wishes,
 )
 _templates.env.globals.update(
     meals=MEALS,
@@ -85,16 +107,36 @@ _templates.env.globals.update(
     cities=CITIES,
     countries=COUNTRIES,
     operators=OPERATORS,
+    operator_names={operator.slug: operator.name for operator in OPERATORS},
     max_adults=MAX_ADULTS,
     conditions=conditions,
     flight_beside=flight_beside,
     room_beside=room_beside,
     other_names=other_names,
+    promise=promise,
+    every=EVERY,
+    every_hours=int(EVERY.total_seconds() // 3600),
 )
 
 
-def create_app(database: Path, reader: Reader | None = None) -> Starlette:
-    reading = reader or Reader(database)
+@dataclass(frozen=True, slots=True)
+class _Watching:
+    """A watch as its page shows it."""
+
+    watch: Watch
+    link: str
+    cheapest: Offer | None
+    news: list[News]
+    read: datetime | None
+    over: bool
+
+
+def create_app(
+    database: Path,
+    reader: Reader | None = None,
+    http: Callable[[], httpx.AsyncClient] = new_http,
+) -> Starlette:
+    reading = reader or Reader(database, http)
 
     def store() -> closing[Store]:
         return closing(Store(database))
@@ -103,7 +145,14 @@ def create_app(database: Path, reader: Reader | None = None) -> Starlette:
         now = datetime.now(UTC)
         if not request.query_params:
             with store() as index:
-                return _page(request, "start.html", form=_defaults(), searches=index.searches(now))
+                return _page(
+                    request,
+                    "start.html",
+                    form=_defaults(),
+                    searches=index.searches(now),
+                    watches=len(index.watches()),
+                    news=index.news_since(now - timedelta(days=1)),
+                )
         query = dict(request.query_params)
         filters = _filters(query)
         trip = _trip(filters)
@@ -111,6 +160,7 @@ def create_app(database: Path, reader: Reader | None = None) -> Starlette:
             offers = index.offers(filters, now)
             market = Market(index.offers(filters.route, now), index.cuts(filters, now))
             finished = index.searches(now).get(trip)
+            watched = index.watching(_watch(filters, trip, None, None))
         shared_only, same_flight = "shared" in query, "same_flight" in query
         stays = compare(
             offers, shared_only=shared_only, same_flight=same_flight, max_price=filters.max_price
@@ -141,14 +191,14 @@ def create_app(database: Path, reader: Reader | None = None) -> Starlette:
             finished=finished,
             reading=reading.is_reading(trip),
             answers=reading.answers(trip),
+            watched=watched,
+            may_watch=trip.last_day >= date.today(),
+            fields=query,
         )
 
     async def search(request: Request) -> Response:
         """Reads the prices that were not read a moment ago, and shows the results page."""
-        origin = request.headers.get("Origin")
-        if origin and urlsplit(origin).hostname not in OWN_HOSTS:
-            raise HTTPException(403, "Этот поиск запущен с другого сайта.")
-        form = dict(parse_qsl((await request.body()).decode("utf-8", errors="replace")))
+        form = await _posted(request)
         filters = _filters(form)
         trip = _trip(filters)
         if trip.first_day < date.today():
@@ -171,6 +221,8 @@ def create_app(database: Path, reader: Reader | None = None) -> Starlette:
             offers = index.offers(filters, now, key)
             market = Market(index.offers(filters.route, now), index.cuts(filters, now))
             histories = {offer.id: index.history(offer.id) for offer in offers}
+            trip = _trip(filters)
+            watched = index.watching(_watch(filters, trip, key, None))
         rows = sorted(
             compare(offers, max_price=filters.max_price),
             key=lambda row: (row.best.check_in, row.best.price),
@@ -180,6 +232,10 @@ def create_app(database: Path, reader: Reader | None = None) -> Starlette:
         return _page(
             request,
             "hotel.html",
+            watched=watched,
+            may_watch=trip.last_day >= date.today(),
+            reading=reading.is_reading(trip),
+            fields={**request.query_params, "hotel": key},
             form=filters,
             query=request.url.query,
             rows=rows,
@@ -192,6 +248,92 @@ def create_app(database: Path, reader: Reader | None = None) -> Starlette:
             charts={key: _chart(points) for key, points in histories.items() if len(points) > 1},
         )
 
+    async def add_watch(request: Request) -> Response:
+        form = await _posted(request)
+        filters = _filters(form)
+        trip = _trip(filters)
+        if trip.last_day < date.today():
+            raise HTTPException(400, "Эти дни уже прошли.")
+
+        def keep() -> None:
+            now = datetime.now(UTC)
+            with store() as index:
+                key = name = None
+                if form.get("hotel"):
+                    key = index.current_key(filters.country, form["hotel"])
+                    offers = index.offers(filters.route, now, key)
+                    if not offers:
+                        raise HTTPException(404, "На этот отель сейчас нет предложений.")
+                    name = offers[0].hotel
+                start(index, _watch(filters, trip, key, name, now), now)
+
+        await run_in_threadpool(keep)
+        return RedirectResponse("/watches", status_code=303)
+
+    def watches(request: Request) -> Response:
+        return watches_page(request)
+
+    def watches_page(request: Request, status: int = 200, problem: str = "") -> Response:
+        now = datetime.now(UTC)
+        with store() as index:
+            read = index.searches(now)
+            watching = [
+                _Watching(
+                    watch,
+                    _watch_link(watch),
+                    None if is_over(watch, now) else cheapest(index, watch, now),
+                    index.news(watch.id, NEWS_SHOWN),
+                    read.get(trip_to_read(watch, now)),
+                    is_over(watch, now),
+                )
+                for watch in reversed(index.watches())
+            ]
+            chat = telegram.stored(index)
+            sending = index.setting(telegram.PROBLEM)
+        return _page(
+            request,
+            "watches.html",
+            status=status,
+            watching=watching,
+            chat=chat,
+            sending=sending,
+            problem=problem,
+        )
+
+    async def remove_watch(request: Request) -> Response:
+        await _posted(request)
+        with store() as index:
+            index.remove_watch(request.path_params["id"])
+        return RedirectResponse("/watches", status_code=303)
+
+    async def connect_telegram(request: Request) -> Response:
+        form = await _posted(request)
+        try:
+            with store() as index:
+                async with http() as client:
+                    await telegram.connect(
+                        index, client, form.get("token", ""), form.get("chat", "")
+                    )
+        except telegram.Failed as error:
+            return watches_page(request, 400, str(error))
+        return RedirectResponse("/watches#telegram", status_code=303)
+
+    async def disconnect_telegram(request: Request) -> Response:
+        await _posted(request)
+        with store() as index:
+            telegram.disconnect(index)
+        return RedirectResponse("/watches#telegram", status_code=303)
+
+    async def read_watches() -> None:
+        schedule = Schedule()
+        while True:
+            try:
+                await run_in_threadpool(reading.read_watched, schedule)
+            except Exception:
+                # A database locked for a moment must not end the watching until the next start.
+                log.exception("watched searches could not be started")
+            await asyncio.sleep(TICK)
+
     def problem(request: Request, error: Exception) -> Response:
         assert isinstance(error, HTTPException)
         message = "Такой страницы нет." if error.detail == "Not Found" else error.detail
@@ -199,7 +341,9 @@ def create_app(database: Path, reader: Reader | None = None) -> Starlette:
 
     @asynccontextmanager
     async def lifespan(_: Starlette) -> AsyncIterator[None]:
+        watching = asyncio.create_task(read_watches())
         yield
+        watching.cancel()
         reading.stop()
 
     return Starlette(
@@ -207,6 +351,11 @@ def create_app(database: Path, reader: Reader | None = None) -> Starlette:
             Route("/", index),
             Route("/search", search, methods=["POST"]),
             Route("/hotel/{key}", hotel),
+            Route("/watches", watches),
+            Route("/watches", add_watch, methods=["POST"]),
+            Route("/watches/{id:int}/remove", remove_watch, methods=["POST"]),
+            Route("/telegram", connect_telegram, methods=["POST"]),
+            Route("/telegram/remove", disconnect_telegram, methods=["POST"]),
         ],
         # Another site must not reach this server through a name that resolves to this computer.
         middleware=[Middleware(TrustedHostMiddleware, allowed_hosts=OWN_HOSTS)],
@@ -241,6 +390,47 @@ def _page(request: Request, template: str, status: int = 200, **context: object)
     return _templates.TemplateResponse(
         request, template, context, status_code=status, headers=SECURITY_HEADERS
     )
+
+
+async def _posted(request: Request) -> dict[str, str]:
+    """A form sent from this page. Another site must not start a search or change settings."""
+    origin = request.headers.get("Origin")
+    if origin and urlsplit(origin).hostname not in OWN_HOSTS:
+        raise HTTPException(403, "Этот запрос пришёл с другого сайта.")
+    return dict(parse_qsl((await request.body()).decode("utf-8", errors="replace")))
+
+
+def _watch(
+    filters: Filters,
+    trip: Trip,
+    hotel_key: str | None,
+    hotel: str | None,
+    now: datetime | None = None,
+) -> Watch:
+    return Watch(
+        id=0,
+        trip=trip,
+        hotel_key=hotel_key,
+        hotel=hotel,
+        min_stars=filters.min_stars,
+        min_meal=filters.min_meal,
+        confirmed=filters.confirmed,
+        max_price=filters.max_price,
+        created_at=now or datetime.now(UTC),
+    )
+
+
+def _watch_link(watch: Watch) -> str:
+    form = _form(watch.trip)
+    wishes = {
+        "stars": watch.min_stars,
+        "meal": watch.min_meal,
+        "max_price": watch.max_price,
+        "confirmed": "on" if watch.confirmed else None,
+    }
+    form |= {name: str(value) for name, value in wishes.items() if value}
+    query = urlencode(form)
+    return f"/hotel/{quote(watch.hotel_key)}?{query}" if watch.hotel_key else f"/?{query}"
 
 
 def _defaults() -> Filters:

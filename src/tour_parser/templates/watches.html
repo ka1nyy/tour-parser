@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Слежение за ценами{% endblock %}
+{% block body %}
+<p><a href="/">← К поиску</a></p>
+<h1>Слежение за ценами</h1>
+<p class="soft lead">Пока программа открыта, она перечитывает эти поиски раз в {{ every_hours }} часа и проверяет их после каждого поиска. Что подешевело хотя бы на 1% или появилось впервые, показано здесь{{ " и приходит в Telegram" if chat }}. Без открытой программы то же делает команда <code>tour-parser watch run</code>, например из cron.</p>
+
+{% for item in watching %}{% set watch = item.watch %}
+<section class="watched">
+  <h2><a href="{{ item.link }}">{{ watch | watch_title }}</a></h2>
+  <p class="soft">{{ [watch | watch_wishes, promise(hotel=watch.hotel_key is not none, max_price=watch.max_price)] | select | join(". ") }}</p>
+  <p>{% if item.over %}Эти дни уже прошли.
+  {%- elif item.cheapest %}Сейчас от <a href="{{ item.cheapest.url }}" rel="noreferrer" target="_blank"><b>{{ item.cheapest.price | money }}</b></a> у {{ operator_names[item.cheapest.operator] }}{% if not watch.hotel_key %}, {{ item.cheapest.hotel }}{% endif %}, {{ item.cheapest.check_in | short_day }}.
+  {%- if watch.first_price and watch.first_price != item.cheapest.price %} В начале слежения было от {{ watch.first_price | money }}.{% endif %}
+  {%- else %}Сейчас ничего не подходит.{% endif %}
+  {% if item.read %}<span class="soft">Цены от {{ item.read | local }}, следующее чтение около {{ (item.read + every) | local }}.</span>
+  {%- elif not item.over %}<span class="soft">Цены прочитаются в ближайшие минуты.</span>{% endif %}</p>
+  {% if item.news %}
+  <ul class="news">
+  {% for news in item.news %}<li><span class="soft">{{ news.found_at | local }}</span> <a href="{{ news.url }}" rel="noreferrer" target="_blank">{{ news | news_hotel }}</a>{{ news | news_rest }}</li>
+  {% endfor %}</ul>
+  {% endif %}
+  <form method="post" action="/watches/{{ watch.id }}/remove"><button class="quiet">Не следить</button></form>
+</section>
+{% else %}
+<p>Пока вы ни за чем не следите. Найдите туры и нажмите «Следить за ценой» под формой поиска или на странице отеля.</p>
+{% endfor %}
+
+<h2 id="telegram">Telegram</h2>
+{% if chat %}
+<p>Новости приходят в Telegram: бот {{ chat.bot }}, чат {{ chat.id }}.</p>
+{% if sending %}<p class="up">Последнее сообщение не ушло, программа попробует снова после следующей проверки. {{ sending }}</p>{% endif %}
+<form method="post" action="/telegram/remove#telegram"><button class="quiet">Отключить Telegram</button></form>
+{% else %}
+<p class="soft lead">Чтобы новости приходили на телефон, подключите своего бота. Это бесплатно и занимает пару минут.</p>
+<ol class="steps">
+  <li>В Telegram откройте <b>@BotFather</b>, отправьте ему <code>/newbot</code> и придумайте боту имя. В ответ придёт токен, строка вида <code>123456789:AAH…</code></li>
+  <li>Откройте своего бота по ссылке из того же ответа и нажмите «Запустить».</li>
+  <li>Вставьте токен сюда и нажмите «Подключить». Номер чата программа найдёт сама.</li>
+</ol>
+{% if problem %}<p class="up" role="alert">{{ problem }}</p>{% endif %}
+<form method="post" action="/telegram#telegram">
+  <label>Токен бота <input class="token" name="token" required autocomplete="off" spellcheck="false"></label>
+  <label>Номер чата <input class="amount" name="chat" inputmode="numeric" placeholder="найдётся сам"></label>
+  <button>Подключить</button>
+</form>
+<p class="soft">Токен хранится только в базе программы на этом компьютере.</p>
+{% endif %}
+{% endblock %}

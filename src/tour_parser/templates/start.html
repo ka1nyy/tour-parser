@@ -4,6 +4,8 @@
 <p class="soft lead">Тот же отель, те же дни и питание стоят у операторов по-разному. Здесь их цены рядом: {{ operators | map(attribute="name") | join(", ") }}.</p>
 {% include "form.html" %}
 <p class="soft">Поиск идёт около минуты: между запросами к одному сайту программа делает паузы.</p>
+<p><a href="/watches">Слежение за ценами{% if watches %}: {{ watches }}{% endif %}</a>
+{%- if news %} <b>Новостей за сутки: {{ news }}</b>{% else %} <span class="soft">— программа сама сообщит, когда тур подешевеет.</span>{% endif %}</p>
 {% if searches %}
 <h2>Уже найдено</h2>
 <ul>
