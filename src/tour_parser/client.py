@@ -6,7 +6,7 @@ import time
 import httpx
 from protego import Protego
 
-USER_AGENT = "tour-parser/0.1 (+https://github.com/ka1nyy/tour-parser)"
+USER_AGENT = "tour-parser/0.2 (+https://github.com/ka1nyy/tour-parser)"
 REQUEST_INTERVAL = 2.0
 REQUEST_TIMEOUT = 60.0
 MAX_BYTES = 16_000_000
