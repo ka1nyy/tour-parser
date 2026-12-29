@@ -15,6 +15,8 @@ from tour_parser.store import Saved, Store
 # The reservation outlives a killed process by at most this long; a run never exceeds it.
 RUN_LIMIT = timedelta(minutes=10)
 BLOCKED_FOR = timedelta(hours=6)
+# Prices this young are shown as they are instead of being read again.
+REREAD_AFTER = timedelta(hours=1)
 RUNNING = "цены уже читаются"
 
 

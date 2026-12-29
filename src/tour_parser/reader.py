@@ -2,9 +2,11 @@
 
 import asyncio
 import logging
+import threading
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -13,6 +15,7 @@ from tour_parser.client import new_http
 from tour_parser.models import OPERATORS, Operator, Trip
 from tour_parser.store import Store
 from tour_parser.sync import Report, sync
+from tour_parser.watch import Schedule, update
 
 log = logging.getLogger(__name__)
 
@@ -29,24 +32,38 @@ class Reader:
         self._days_read: dict[str, int] = {}
         self._current: Trip | None = None
         self._cancel: Callable[[], object] | None = None
+        self._starting = threading.Lock()
 
     def start(self, trip: Trip, *, only_missing: bool = False) -> None:
         """Reads all operators, or only those that failed to answer a moment ago."""
-        if trip in self._waiting:
-            return
-        kept: dict[str, Report] = {}
-        if only_missing:
-            known = self._reports.get(trip, {})
-            kept = {slug: report for slug, report in known.items() if report.problem is None}
-            if len(kept) == len(known):
+        # The button of the page and the schedule of the watches may start one trip at once.
+        with self._starting:
+            if trip in self._waiting:
                 return
-        self._waiting.add(trip)
-        self._reports[trip] = kept
+            kept: dict[str, Report] = {}
+            if only_missing:
+                known = self._reports.get(trip, {})
+                kept = {slug: report for slug, report in known.items() if report.problem is None}
+                if len(kept) == len(known):
+                    return
+            self._waiting.add(trip)
+            self._reports[trip] = kept
         operators = [operator for operator in OPERATORS if operator.slug not in kept]
         self._worker.submit(self._read, trip, operators)
 
     def is_reading(self, trip: Trip) -> bool:
         return trip in self._waiting
+
+    def read_watched(self, schedule: Schedule) -> Trip | None:
+        """Starts the next watched search that is due, unless another search is being read."""
+        if self._waiting:
+            return None
+        now = datetime.now(UTC)
+        with closing(Store(self._database)) as store:
+            trip = schedule.next(store.watches(), store.searches(now), now)
+        if trip:
+            self.start(trip)
+        return trip
 
     def answers(self, trip: Trip) -> list[tuple[str, str]]:
         """What each operator has answered; empty when the search was not made in this run."""
@@ -90,6 +107,7 @@ class Reader:
                         operators=operators,
                         day_read=day_read,
                     )
+                    await update(store, http, datetime.now(UTC))
             finally:
                 self._cancel = None
 

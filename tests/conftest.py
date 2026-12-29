@@ -4,6 +4,7 @@ from pathlib import Path
 import httpx
 import pytest
 from samo_site import Site
+from telegram_bot import HOST, Bot
 
 from tour_parser.models import OPERATORS
 from tour_parser.store import Store
@@ -22,8 +23,16 @@ def sites() -> dict[str, Site]:
 
 
 @pytest.fixture
-def connect(sites: dict[str, Site]) -> Callable[[], httpx.AsyncClient]:
-    by_host = {httpx.URL(op.search_url).host: sites[op.slug] for op in OPERATORS}
+def bot() -> Bot:
+    return Bot()
+
+
+@pytest.fixture
+def connect(sites: dict[str, Site], bot: Bot) -> Callable[[], httpx.AsyncClient]:
+    by_host: dict[str, Site | Bot] = {
+        httpx.URL(op.search_url).host: sites[op.slug] for op in OPERATORS
+    }
+    by_host[HOST] = bot
     return lambda: httpx.AsyncClient(
         transport=httpx.MockTransport(lambda request: by_host[request.url.host].answer(request))
     )
