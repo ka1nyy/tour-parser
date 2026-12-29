@@ -215,6 +215,19 @@ def test_an_older_database_keeps_its_history(tmp_path: Path) -> None:
         ]
 
 
+def test_a_database_of_version_1_gets_the_tables_for_watches(tmp_path: Path) -> None:
+    path = tmp_path / "v1.db"
+    with closing(Store(path)) as store:
+        store.save("kompas", TRIP, [STAY], MORNING, complete=True)
+    with closing(sqlite3.connect(path)) as old:
+        for table in ("watches", "told", "news", "settings"):
+            old.execute(f"DROP TABLE {table}")
+        old.execute("PRAGMA user_version = 1")
+    with closing(Store(path)) as store:
+        assert store.watches() == [] and store.setting("x") is None
+        assert prices(store, MORNING) == [500]
+
+
 def test_filters(store: Store) -> None:
     garden, lagoon, harbour = (
         replace(STAY, hotel_id=name, hotel=name) for name in ("Garden", "Lagoon", "Harbour")
