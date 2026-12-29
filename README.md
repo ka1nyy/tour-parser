@@ -31,6 +31,25 @@ The search page opens in your browser. Next time start it with `~/tour-parser/to
 - A price on the hotel page opens that tour on the operator's site.
 - Search again tomorrow, and the page shows how each price has changed.
 
+## Watching a price
+
+![The watch page: a hotel and a search being watched, the drops found, and the Telegram setup](docs/images/watches.png)
+
+*(Invented hotels and prices.)*
+
+Press «Следить за ценой» under a search or on a hotel's page. With a sum in «Цена за всех до» the program tells you when a stay at that price or lower appears; without one, when a hotel of the search gets cheaper or a new one appears. A hotel is followed day by day.
+
+- While the program is open, it reads each watched search again every 4 hours, one search at a time with the same pauses, and checks the watches after every search you make.
+- A price is news when it is at least 1% below the lowest price already told about, and a new hotel when it is not dearer than the ones already known. A smaller move can be the exchange rate alone: the operators convert their prices to tenge every day. The same price is never told twice.
+- The news are on the «Слежение» page. To get them on your phone, make a Telegram bot with @BotFather and paste its token there; the page explains the three steps. The token stays in the program's database on your computer. All changes found at once come in one message, each with the operator, the drop and a link to the tour.
+- With the program closed, `tour-parser watch run` does the same, for example from cron every four hours:
+
+```cron
+0 */4 * * * ~/tour-parser/tour-parser watch run --quiet
+```
+
+With `--quiet` it prints only news and problems, so cron writes only when there is something to say. On Windows the Task Scheduler can run `tour-parser.exe watch run --quiet` the same way.
+
 ## Good to know
 
 - Prices are for the people you choose, up to four adults and three children with their ages, flight included, in tenge. The operator confirms the final price and the places; tours that are only "on request" are marked.
@@ -54,6 +73,19 @@ tour-parser sync --help                # cities, countries and options
 ```
 
 With `--pages 5`, `sync` reads up to 500 tours per day instead of the cheapest 100. FUN&SUN shows at most 1,000.
+
+Watching, as on the page:
+
+```bash
+tour-parser watch add NQZ TR --from 2027-06-01 --nights 7-10 --children 6 --meal AI --max-price 1200000
+tour-parser watch add NQZ TR --from 2027-06-01 --hotel "sea breeze"   # one hotel, day by day
+tour-parser watch                      # what is watched, the price now, the latest news
+tour-parser watch run                  # read what the watches need and tell the news
+tour-parser watch remove 1
+tour-parser watch telegram             # connect a Telegram bot without the page
+```
+
+`watch run` and `sync` print the news and send them to Telegram if a bot is connected. A search read less than an hour ago is not read again. `--hotel` finds the hotel by the words of its name among the prices already read.
 
 ## How it works
 

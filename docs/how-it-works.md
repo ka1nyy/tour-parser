@@ -5,6 +5,7 @@ flowchart LR
     F[Search form] -->|ids of city, country, currency| Q[One query per day]
     Q --> P[Offers] --> D[(SQLite:<br/>stays and price history)]
     D --> C[Same hotel, day,<br/>nights and meals] --> M[Usual difference<br/>between operators] --> O[Search page / terminal]
+    D --> W[Watches: lower than<br/>anything told before] --> N[Watch page / terminal / Telegram]
 ```
 
 | File | |
@@ -17,6 +18,7 @@ flowchart LR
 | [`hotel_names.py`](../src/tour_parser/hotel_names.py), [`hotels.py`](../src/tour_parser/hotels.py) | What a hotel name says, and which hotels are the same |
 | [`compare.py`](../src/tour_parser/compare.py), [`rooms.py`](../src/tour_parser/rooms.py) | Which offers are the same, and how their rooms and refund rules differ |
 | [`market.py`](../src/tour_parser/market.py) | What an operator usually adds, and which hotels are cheaper than that explains |
+| [`watch.py`](../src/tour_parser/watch.py), [`telegram.py`](../src/tour_parser/telegram.py) | What is news for a watch, when a watched search is read, the message to Telegram |
 | [`party.py`](../src/tour_parser/party.py), [`wording.py`](../src/tour_parser/wording.py) | Who travels; flights, dates and sums in Russian |
 
 ## Design decisions
@@ -57,6 +59,22 @@ Each price belongs to a party, "2+3,7" for two adults with children of three and
 
 - **The operators' forms end at different ages**, from 11 years at Crystal Bay to 17 at KOMPAS. An older child sent as a child gets a price for any age. The limit is read from the form, and older children are asked for as adults.
 - **Hotels have their own idea of a child.** For two adults and a child of twelve most rows say "three adults". A row is accepted if the number of people is right and no adult has become a child.
+
+## Watching
+
+A watch is a search, or one hotel of it, with the person's wishes and an optional price ceiling. After every read the watches are compared with the stored prices; nothing is asked from the operators for that.
+
+- **The lowest price told, not the last price seen.** Each watch keeps, for each of its stays, the lowest price it has told about. A price is news only below that. Prices that go 500, 450, 520, 450 give one message, at 450. Comparing with the last price would have told 450 twice.
+- **1% or more.** The operators give prices converted into tenge (SAMO-Tour puts them in `data-converted-price-number`), so the prices of a whole route can move a little with the rate of the day. A drop is news from 1%; smaller drops add up until they reach it, because the price told stays where it was.
+- **A search follows hotels, a hotel follows days.** A search of a week has the same hotel on seven days, and its cheapest day changes often. So a search watch tells about the cheapest stay of each hotel, and a hotel watch about each day and length. Not about each meal plan: for the reason given above, a plan that changes at the same price would look like a new stay.
+- **A new hotel dearer than all the others is not news.** On busy routes only the cheapest 100 offers of a day are read. When some of them sell out or get dearer, hotels from further down come into the list, new to the watch but not cheaper. So without a price limit a new stay is news only if it costs no more than the dearest one already told about. With a limit, anything under it is news.
+- **It starts from what the person sees.** A new watch takes the prices on the page as told, so the first message is about something that has changed. A watch added in the terminal for a route that was never read has nothing to start from: its first run tells about every hotel (under the ceiling, if there is one), the cheapest ten in the message.
+- **One message per check, and none twice.** News are taken for a message and marked in one transaction, so a second copy of the program, say cron while the page is open, cannot send them again. A message that did not go is sent with the next one as one line per stay, from the price told before it to the price now.
+- **A hotel keeps its news when it is renamed.** A hotel's key changes when an operator with another name joins it. The prices told under the old key are found through the names behind it, so the hotel does not come back as new.
+- **Telegram, not e-mail or a push service.** It needs no server and no account with this program: the person makes a bot, which is free, and the program finds the chat by reading the bot's last message. The token stays in the local database and does not appear in the page, in errors or in the log, where httpx would otherwise print it as part of the address. In the terminal, `tour-parser watch telegram` asks for the token instead of taking it as an argument, which would stay in the shell history.
+- **The page reads on its own only while it is open.** A background service would need a different installer for each system. For the rest there is `tour-parser watch run` and cron.
+
+What it cannot do: on busy routes only the cheapest 100 offers of a day are read, so a dear hotel can stay out of sight of its watch. The operator confirms the final price, as everywhere in this program.
 
 ## The same hotel under different names
 
