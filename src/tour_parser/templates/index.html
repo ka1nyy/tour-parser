@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ cities[form.origin] }} → {{ countries[form.country] }}{% endblock %}
+{% block head %}{% if reading %}<meta http-equiv="refresh" content="3">{% endif %}{% endblock %}
+{% block body %}
+<h1>{{ cities[form.origin] }} → {{ countries[form.country] }}</h1>
+<p class="soft lead">Цены за {{ form.party }} с перелётом, в тенге.
+{% if rows %}Вариантов: {{ offers }}, отелей: {{ hotels }}.{% endif %}
+{% if finished %}Прочитаны {{ finished | local }}.{% endif %}</p>
+{% include "form.html" %}
+
+{% if answers %}
+<dl class="status" {{ 'aria-live="polite"' | safe if reading }}>
+{% for operator, text in answers %}<div><dt>{{ operator }}</dt><dd>{{ text }}</dd></div>{% endfor %}
+</dl>
+{% endif %}
+
+{% if prices and days | length > 1 %}{% set lowest = prices.values() | min %}
+<p class="soft">Самая низкая цена по дням вылета, в тысячах тенге</p>
+<nav class="days">
+{% for date in days %}{% set price = prices.get(date) %}{% if price %}
+  <a href="/?{{ whole_query }}{% if date != day %}&amp;day={{ date }}{% endif %}" class="{{ "best" if price == lowest }}" {{ 'aria-current="date"' | safe if date == day }}><span>{{ date | short_day }}</span> <span>{{ date | weekday }}</span><b>{{ (price / 1000) | round | int | money }}</b></a>
+{% else %}
+  <div><span>{{ date | short_day }}</span> <span>{{ date | weekday }}</span><b>нет</b></div>
+{% endif %}{% endfor %}
+</nav>
+{% endif %}
+
+{% if rows %}
+<ul class="facts">
+{% if day %}<li>Показан вылет {{ day | long_day }}. <a href="/?{{ whole_query }}">Все дни</a></li>{% endif %}
+{% for extra in surcharges if extra.operator in sellers %}<li>{{ extra | surcharge }}</li>{% endfor %}
+{% if any_saving %}<li class="soft">Зелёным отмечено, где дешевле сам отель, а не перелёт или наценка оператора.</li>{% endif %}
+</ul>
+<div class="scroll"><table>
+<thead><tr><th class="hotel">Отель</th><th>Самый дешёвый вариант</th>
+{% for operator in sellers %}<th class="price">{{ operator.name }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in rows %}
+<tr>
+  <td><a href="/hotel/{{ row.best.hotel_key | urlencode }}?{{ query }}">{{ row.best.hotel }}</a>
+    {%- if row.best.stars %} {{ row.best.stars }}*{% endif %}<span class="note">{{ row.best.area }}</span>
+    {%- for name, operators in other_names(row.best.hotel, row.offers.values()).items() %}
+    <span class="note">{{ operators }}: {{ name }}</span>{% endfor %}</td>
+  <td class="stay">{{ row.best.check_in | long_day }}, {{ row.best.nights | nights }}<span class="note">{{ meal_names[row.best.meal] or row.best.meal_text }}</span></td>
+  {% for operator in sellers %}{% set offer = row.offers.get(operator.slug) %}{% if offer %}
+  {% set saving = market.saving(offer) if offer is sameas row.best else 0 %}
+  <td data-operator="{{ operator.name }}" class="price {{ "best" if offer is sameas row.best }} {{ "good" if saving }}">{{ offer.price | money }}
+    {%- include "notes.html" %}<span class="note">{{ [room_beside(row, offer), conditions(offer)] | select | join(", ") }}</span></td>
+  {% else %}
+  <td data-operator="{{ operator.name }}" class="price other">{% include "unread.html" %}</td>
+  {% endif %}{% endfor %}
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% if hotels > rows | length %}<p class="soft">Показаны {{ rows | length }} самых дешёвых отелей. Чтобы увидеть остальные, уточните поиск.</p>{% endif %}
+{% if form.min_stars %}<p class="soft">Отели, которым ни один оператор не поставил звёзд, здесь не показаны.</p>{% endif %}
+{% if form.max_price %}<p class="soft">Цена «до» относится к самому дешёвому варианту, другие операторы рядом могут стоить дороже.</p>{% endif %}
+{% elif not reading %}
+<p>{% if finished %}Под эти условия ничего не подошло. Попробуйте другие даты или уберите часть условий.
+{%- else %}Свежих цен на эти даты нет. Нажмите «Найти туры».{% endif %}</p>
+{% endif %}
+{% endblock %}

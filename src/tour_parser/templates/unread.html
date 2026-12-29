@@ -1,0 +1,2 @@
+{% set price = market.read_up_to(row, operator) -%}
+{% if price is not none %}<span class="note">не прочитано{% if price %}<br>дороже {{ price | thousands }}{% endif %}</span>{% endif %}

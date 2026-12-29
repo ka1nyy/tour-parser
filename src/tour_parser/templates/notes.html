@@ -1,0 +1,5 @@
+{% if offer.previous_price %}{% set change = offer.price - offer.previous_price -%}
+<span class="note {{ "down" if change < 0 else "up" }}">{{ "−" if change < 0 else "+" }}{{ change | abs | money }}</span>
+{%- endif %}
+{%- if saving %}<span class="note">дешевле обычного<br>на {{ saving | thousands }}</span>{% endif %}
+<span class="note">{{ flight_beside(row, offer) }}</span>

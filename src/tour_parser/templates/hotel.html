@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ hotel.hotel }}{% endblock %}
+{% block body %}
+<p><a href="/?{{ query }}">← {{ cities[form.origin] }} → {{ countries[form.country] }}</a></p>
+<h1>{{ hotel.hotel }}{% if hotel.stars %} {{ hotel.stars }}*{% endif %}</h1>
+<p class="soft lead">
+{% for name, operators in other_names(hotel.hotel, offers).items() %}{{ operators }}: {{ name }}<br>
+{% endfor %}{{ hotel.area }}. Самое дешёвое на каждый день за {{ form.party }} с перелётом, в тенге. Цена открывает страницу оператора.</p>
+<div class="scroll"><table>
+<thead><tr><th>Заезд</th><th>Вариант</th>
+{% for operator in sellers %}<th class="price">{{ operator.name }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in rows %}
+<tr>
+  <td class="stay">{{ row.best.check_in | long_day }}</td>
+  <td class="stay">{{ row.best.nights | nights }}
+    {%- if row.best.hotel_nights != row.best.nights %}, в отеле {{ row.best.hotel_nights }}{% endif %}
+    <span class="note">{{ meal_names[row.best.meal] or row.best.meal_text }}</span></td>
+  {% for operator in sellers %}{% set offer = row.offers.get(operator.slug) %}{% if offer %}
+  {% set saving = market.saving(offer) if offer is sameas row.best else 0 %}
+  <td data-operator="{{ operator.name }}" class="price {{ "best" if offer is sameas row.best }} {{ "good" if saving }}">
+    <a href="{{ offer.url }}" rel="noreferrer" target="_blank">{{ offer.price | money }}</a>
+    {%- include "notes.html" %}<span class="note">{{ [offer.room, conditions(offer)] | select | join(", ") }}</span>
+    {% if offer.id in charts %}
+    <details><summary><svg width="160" height="32" role="img" aria-label="История цены"><polyline points="{{ charts[offer.id] }}"/></svg></summary>
+      <ol>{% for point in histories[offer.id] %}<li>{{ point.seen_at | local }}: {{ point.price | money }}, {{ [point.departure | flight, point.room, point.meal_text] | select | join(", ") }}</li>{% endfor %}</ol></details>
+    {% endif %}</td>
+  {% else %}
+  <td data-operator="{{ operator.name }}" class="price other">{% include "unread.html" %}</td>
+  {% endif %}{% endfor %}
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% if programmes %}
+<h2>Рейсы и программы</h2>
+<ul class="soft">
+{% for operator, departure, programme in programmes %}
+  <li>{{ operator.name }}, {{ departure | flight }}: {{ programme }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

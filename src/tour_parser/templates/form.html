@@ -1,0 +1,34 @@
+<form method="post" action="/search">
+  <label>Откуда
+    <select name="origin">{% for code, name in cities.items() %}
+      <option value="{{ code }}" {{ "selected" if code == form.origin }}>{{ name }}</option>{% endfor %}
+    </select></label>
+  <label>Куда
+    <select name="country">{% for code, name in countries.items() %}
+      <option value="{{ code }}" {{ "selected" if code == form.country }}>{{ name }}</option>{% endfor %}
+    </select></label>
+  <label>Вылет с <input type="date" name="from" required value="{{ form.first_day or "" }}"></label>
+  <label>по <input type="date" name="to" required value="{{ form.last_day or "" }}"></label>
+  <label>Ночей от <input class="short" type="number" min="1" max="28" name="min_nights" required value="{{ form.min_nights or "" }}"></label>
+  <label>до <input class="short" type="number" min="1" max="28" name="max_nights" required value="{{ form.max_nights or "" }}"></label>
+  <label>Взрослых
+    <select name="adults">{% for number in range(1, max_adults + 1) %}
+      <option {{ "selected" if number == form.party.adults }}>{{ number }}</option>{% endfor %}
+    </select></label>
+  <label>Возраст детей <input class="amount" name="children" placeholder="без детей" title="Через запятую, например: 3, 7" value="{{ form.party.ages | join(", ") }}"></label>
+  <label>Звёзды
+    <select name="stars"><option value="">любые</option>{% for stars in (3, 4, 5) %}
+      <option value="{{ stars }}" {{ "selected" if stars == form.min_stars }}>{{ "от " if stars < 5 }}{{ stars }}</option>{% endfor %}
+    </select></label>
+  <label>Питание не хуже
+    <select name="meal"><option value="">любое</option>{% for meal in meals[1:] %}
+      <option value="{{ meal }}" {{ "selected" if meal == form.min_meal }}>{{ meal_names[meal] }}</option>{% endfor %}
+    </select></label>
+  <label>Цена за всех до <input class="amount" inputmode="numeric" name="max_price" placeholder="любая" value="{{ form.max_price | money if form.max_price else "" }}"></label>
+  <fieldset><legend>Только</legend>
+    <label class="check"><input type="checkbox" name="shared" {{ "checked" if shared_only }}> общее у нескольких операторов</label>
+    <label class="check"><input type="checkbox" name="same_flight" {{ "checked" if same_flight }}> один и тот же рейс</label>
+    <label class="check"><input type="checkbox" name="confirmed" {{ "checked" if form.confirmed }}> места подтверждены</label>
+  </fieldset>
+  <button>Найти туры</button>
+</form>
