@@ -1,0 +1,48 @@
+[project]
+name = "tour-parser"
+version = "0.1.0"
+description = "Compares package-tour prices of five Kazakhstan operators and keeps the price history of every stay."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "ka1nyy" }]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28",
+    "jinja2>=3.1",
+    "protego>=0.4",
+    "rich>=13.9",
+    "selectolax>=0.4",
+    "starlette>=0.45",
+    "uvicorn>=0.34",
+]
+
+[project.scripts]
+tour-parser = "tour_parser.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.15", "pytest>=8.3", "ruff>=0.9"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# Operators publish Russian text; Cyrillic look-alikes in string literals are intentional.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+filterwarnings = [
+    "error",
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
+
+[tool.mypy]
+files = ["src"]
+strict = true
